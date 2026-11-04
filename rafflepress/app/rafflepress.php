@@ -13,11 +13,14 @@ function rafflepress_lite_giveaway_comment() {
 	$contestant          = array();
 	$mutiple_comment_url = array();
 
-	if ( ! empty( $_POST['id'] ) && $_POST['id'] != 'undefined' && $_POST['id'] != 'null' ) {
+	// No nonce gate, as in rafflepress_lite_action_token(): matching contestant id + email is the credential.
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- id + email verified against the contestants table instead.
+	$contestant_id = ! empty( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- id + email verified against the contestants table instead.
+	$request_email = ! empty( $_POST['email'] ) && is_string( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 
-			$contestant_id    = $_POST['id'];
-			$contestant_email = $_POST['email'];
-			$contestant_hash  = $_POST['id'] . '|' . $_POST['email'];
+	// Return entries only to the contestant whose id and email match.
+	if ( '' !== rafflepress_lite_get_contestant_email( $contestant_id, $request_email ) ) {
 
 			$comment_label = '%' . sanitize_text_field( 'Leave a Comment' ) . '%';
 
@@ -28,12 +31,10 @@ function rafflepress_lite_giveaway_comment() {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 			$completed_entries = $wpdb->get_results( $safe_sql );
 
+		// The giveaway page uses only the number of items. Return one null item per comment entry and no stored entry data.
 		if ( $completed_entries > 0 ) {
 			foreach ( $completed_entries as $t => $value ) {
-				
-				$meta_val = json_decode( $value->meta );
-				
-				$mutiple_comment_url[ $t ] = $meta_val->url;
+				$mutiple_comment_url[ $t ] = null;
 			}
 		}
 	}
@@ -65,7 +66,7 @@ function rafflepress_lite_giveaway_api() {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 			$contestant_raw = $wpdb->get_row( $safe_sql );
 
-			// confirm contestant
+			// confirm contestant. The link confirms only an unconfirmed contestant.
 			if ( ! empty( $contestant_raw ) ) {
 				$tablename            = $wpdb->prefix . 'rafflepress_contestants';
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
@@ -74,16 +75,21 @@ function rafflepress_lite_giveaway_api() {
 					array(
 						'status' => 'confirmed',
 					),
-					array( 'id' => absint( $contestant_raw->id ) ),
+					array(
+						'id'     => absint( $contestant_raw->id ),
+						'status' => 'unconfirmed',
+					),
 					array(
 						'%s',
 					),
-					array( '%d' )
+					array( '%d', '%s' )
 				);
 
 				if ( $contestant_confirmed ) {
 					$contestant_raw->status = 'confirmed';
 					$msg                    = __( 'Your email has been confirmed.', 'rafflepress' );
+					// Restore the pending refer a friend entries of this contestant.
+					rafflepress_lite_restore_pending_referrals( array( $contestant_raw->id ) );
 				}
 			}
 		} elseif ( is_numeric( $hash[0] ) ) {
@@ -272,6 +278,16 @@ function rafflepress_lite_giveaway_api() {
 					'contestant' => $contestant,
 				);
 				wp_send_json( $response );
+			}
+
+			// Keep the inviter only when the inviter is a contestant in this giveaway.
+			if ( ! empty( $referrer_id ) ) {
+				$tablename = $wpdb->prefix . 'rafflepress_contestants';
+				$sql       = "SELECT id FROM $tablename WHERE id = %d AND giveaway_id = %d";
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+				if ( ! $wpdb->get_var( $wpdb->prepare( $sql, $referrer_id, $giveaway_id ) ) ) {
+					$referrer_id = null;
+				}
 			}
 
 			$token     = strtolower( wp_generate_password( 16, false, false ) );
@@ -473,8 +489,24 @@ function rafflepress_lite_giveaway_api() {
 		$contestant_id     = absint( $_POST['contestant_id'] );
 		$action_id         = sanitize_text_field( $_POST['action_id'] );
 		$post_action_token = isset( $_POST['action_token'] ) ? sanitize_text_field( $_POST['action_token'] ) : '';
-		$entry_option      = $_POST['eo'];
-		array_walk_recursive( $entry_option, 'sanitize_text_field' );
+		// Keep only the entry option fields that this action reads, each with the sanitizer for its type.
+		// Text fields keep the slashed form that stored entry meta and poll results already use.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Each field is sanitized below.
+		$raw_option   = isset( $_POST['eo'] ) && is_array( $_POST['eo'] ) ? $_POST['eo'] : array();
+		$entry_option = array();
+		foreach ( array( 'email_integration_id', 'name', 'question', 'answer', 'optin_confirmation' ) as $field ) {
+			if ( isset( $raw_option[ $field ] ) ) {
+				$entry_option[ $field ] = sanitize_text_field( $raw_option[ $field ] );
+			}
+		}
+		foreach ( array( 'image_url', 'posturls_data' ) as $field ) {
+			if ( isset( $raw_option[ $field ] ) && is_string( $raw_option[ $field ] ) ) {
+				$entry_option[ $field ] = esc_url_raw( wp_unslash( $raw_option[ $field ] ) );
+			}
+		}
+		if ( isset( $raw_option['answers_multiple'] ) && is_array( $raw_option['answers_multiple'] ) ) {
+			$entry_option['answers_multiple'] = array_map( 'sanitize_text_field', $raw_option['answers_multiple'] );
+		}
 		array_walk_recursive( $entry_option, 'rafflepress_lite_convert_string_to_boolean' );
 
 
@@ -786,6 +818,26 @@ function rafflepress_lite_giveaway_api() {
 }
 
 /**
+ * Return the stored email of the contestant whose id and email match a row, or an empty string.
+ *
+ * @param int    $contestant_id Contestant id.
+ * @param string $email         Sanitized email.
+ * @return string
+ */
+function rafflepress_lite_get_contestant_email( $contestant_id, $email ) {
+	if ( empty( $contestant_id ) || empty( $email ) ) {
+		return '';
+	}
+	global $wpdb;
+
+	$tablename = $wpdb->prefix . 'rafflepress_contestants';
+	$sql       = "SELECT email FROM $tablename WHERE id = %d AND email = %s";
+	$safe_sql  = $wpdb->prepare( $sql, $contestant_id, $email );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+	return (string) $wpdb->get_var( $safe_sql );
+}
+
+/**
  * Return the action token for a contestant whose id + email match an existing row.
  */
 function rafflepress_lite_action_token() {
@@ -796,16 +848,7 @@ function rafflepress_lite_action_token() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- id + email verified against the contestants table instead.
 	$request_email = ! empty( $_REQUEST['email'] ) && is_string( $_REQUEST['email'] ) ? sanitize_email( wp_unslash( $_REQUEST['email'] ) ) : '';
 
-	$contestant_email = '';
-	if ( ! empty( $contestant_id ) && ! empty( $request_email ) ) {
-		global $wpdb;
-
-		$tablename = $wpdb->prefix . 'rafflepress_contestants';
-		$sql       = "SELECT email FROM $tablename WHERE id = %d AND email = %s";
-		$safe_sql  = $wpdb->prepare( $sql, $contestant_id, $request_email );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-		$contestant_email = $wpdb->get_var( $safe_sql );
-	}
+	$contestant_email = rafflepress_lite_get_contestant_email( $contestant_id, $request_email );
 
 	if ( ! empty( $contestant_email ) ) {
 		$response = array(
@@ -941,6 +984,7 @@ function insertIframe( ID, src, minHeight, title) {
 	iframe.setAttribute('frameborder', '0');
 	iframe.setAttribute('scrolling', 'no');
 	iframe.setAttribute('allowtransparency', 'true');
+	iframe.setAttribute('allow', 'clipboard-write');
 	if (minHeight) {
 		iframe.setAttribute('style', 'min-height:'+minHeight);
 	}
@@ -1087,7 +1131,7 @@ function rafflepress_lite_display_gutenberg_shortcode( $atts ) {
 			'title="' . esc_attr( $iframe_title ) . '" ' .
 			'src="' . esc_url( trailingslashit( home_url() ) . '?rafflepress_page=rafflepress_render&rafflepress_id=' . urlencode( $id ) . '&iframe=1&giframe=' . urlencode( $a['giframe'] ) .
 			'&rpr=' . urlencode( $ref ) . '&parent_url=' . urlencode( $parent_url ) . '&' . absint( wp_rand( 1, 99999 ) ) ) . '" ' .
-			'frameborder="0" scrolling="no" allowtransparency="true" ' . $style . ' ' .
+			'frameborder="0" scrolling="no" allowtransparency="true" allow="clipboard-write" ' . $style . ' ' .
 			// 'onload="rafflepress_resize_iframe_' . absint( $iframe_uid ) . '(this)"' . // causes error & unnecessary due to overlay
 			'></iframe>';
 		echo wp_kses(
@@ -1100,6 +1144,7 @@ function rafflepress_lite_display_gutenberg_shortcode( $atts ) {
 					'frameborder'      => array(),
 					'scrolling'        => array(),
 					'allowtransparency' => array(),
+					'allow'            => array(),
 					'style'            => array(),
 					'class'            => array(),
 				),
@@ -1123,6 +1168,7 @@ function insertIframe( ID, src, minHeight, title) {
 	iframe.setAttribute('frameborder', '0');
 	iframe.setAttribute('scrolling', 'no');
 	iframe.setAttribute('allowtransparency', 'true');
+	iframe.setAttribute('allow', 'clipboard-write');
 	if (minHeight) {
 		iframe.setAttribute('style', 'min-height:'+minHeight);
 	}

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: SeedProd <support@seedprod.com>\n"
 "Last-Translator: John Turner <john@seedprod.com>\n"
-"POT-Creation-Date: 2026-09-29 08:36+0000\n"
+"POT-Creation-Date: 2026-11-04 11:50+0000\n"
 "Report-Msgid-Bugs-To: https://seedprod.com/contact/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. translators: 1: WordPress.org review page URL, 2: WordPress.org review page URL.
-#: build/rafflepress/app/bootstrap.php:343
+#: build/rafflepress/app/bootstrap.php:365
 msgid "Please rate <strong>RafflePress</strong> <a href=\"%1$s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href=\"%2$s\" target=\"_blank\">WordPress.org</a> to help us spread the word. Thank you from the RafflePress team!"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: build/rafflepress/app/contestant.php:375, build/rafflepress/resources/views/builder.php:112
+#: build/rafflepress/app/contestant.php:367, build/rafflepress/resources/views/builder.php:112
 msgid "[Action Required] Confirm your entry"
 msgstr ""
 
@@ -204,39 +204,39 @@ msgstr ""
 msgid "Select Time"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:827
+#: build/rafflepress/app/functions-utils.php:876
 msgid "Addon deactivated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:825
+#: build/rafflepress/app/functions-utils.php:874
 msgid "Plugin deactivated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:831
+#: build/rafflepress/app/functions-utils.php:880
 msgid "Could not deactivate the addon. Please deactivate from the Plugins page."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:861
+#: build/rafflepress/app/functions-utils.php:910
 msgid "Addon activated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:859
+#: build/rafflepress/app/functions-utils.php:908
 msgid "Plugin activated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:866
+#: build/rafflepress/app/functions-utils.php:915
 msgid "Could not activate addon. Please activate from the Plugins page."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:928, build/rafflepress/app/giveaway.php:1342
+#: build/rafflepress/app/functions-utils.php:977, build/rafflepress/app/giveaway.php:1343
 msgid "Not Installed"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:922, build/rafflepress/app/giveaway.php:1336
+#: build/rafflepress/app/functions-utils.php:971, build/rafflepress/app/giveaway.php:1337
 msgid "Inactive"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:917, build/rafflepress/app/giveaway.php:1331
+#: build/rafflepress/app/functions-utils.php:966, build/rafflepress/app/giveaway.php:1332
 msgid "Active"
 msgstr ""
 
@@ -260,15 +260,15 @@ msgstr ""
 msgid "Giveaway Settings"
 msgstr ""
 
-#: build/rafflepress/app/gblock.php:37, build/rafflepress/app/rafflepress.php:879, build/rafflepress/app/rafflepress.php:1041
+#: build/rafflepress/app/gblock.php:37, build/rafflepress/app/rafflepress.php:922, build/rafflepress/app/rafflepress.php:1085
 msgid "Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/gblock.php:78
+#: build/rafflepress/app/gblock.php:79
 msgid "RafflePress Giveaway Preview"
 msgstr ""
 
-#: build/rafflepress/app/gblock.php:132, build/rafflepress/resources/views/rafflepress-giveaway.php:820
+#: build/rafflepress/app/gblock.php:133, build/rafflepress/resources/views/rafflepress-giveaway.php:817
 msgid "Live Preview"
 msgstr ""
 
@@ -304,7 +304,7 @@ msgstr ""
 msgid "Draft - "
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:292, build/rafflepress/app/giveaway.php:1189, build/rafflepress/resources/emails/notification.php:129, build/rafflepress/resources/emails/notification.php:171, build/rafflepress/resources/views/backend-translations.php:106
+#: build/rafflepress/app/giveaway.php:292, build/rafflepress/app/giveaway.php:1190, build/rafflepress/resources/emails/notification.php:129, build/rafflepress/resources/emails/notification.php:171, build/rafflepress/resources/views/backend-translations.php:106
 msgid "Ended"
 msgstr ""
 
@@ -360,11 +360,11 @@ msgstr ""
 msgid "The giveaway settings were incomplete, so nothing was saved. Please reload the page and try again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1107, build/rafflepress/app/giveaway.php:1123
+#: build/rafflepress/app/giveaway.php:1108, build/rafflepress/app/giveaway.php:1124
 msgid "Sorry the Page Permalink you assigned already exists. Please Choose a New Page Permalink under Settings > General"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1187
+#: build/rafflepress/app/giveaway.php:1188
 msgid "Starts in"
 msgstr ""
 
@@ -376,59 +376,63 @@ msgstr ""
 msgid "Upgrade PHP"
 msgstr ""
 
-#: build/rafflepress/app/license.php:122
+#: build/rafflepress/app/license.php:47
+msgid "You are not allowed to change the license."
+msgstr ""
+
+#: build/rafflepress/app/license.php:126
 msgid "Invalid License Key."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:773, build/rafflepress/app/rafflepress.php:744
+#: build/rafflepress/app/rafflepress.php:805, build/rafflepress/app/rafflepress.php:776
 msgid "Invalid Image"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:746
+#: build/rafflepress/app/rafflepress.php:778
 msgid "Image too large. Must be under 5MB"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:496
+#: build/rafflepress/app/rafflepress.php:528
 msgid "Invalid action token. Please refresh the page and try again."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:501, build/rafflepress/app/rafflepress.php:192, build/rafflepress/resources/views/rafflepress-giveaway.php:237
+#: build/rafflepress/app/rafflepress.php:533, build/rafflepress/app/rafflepress.php:198, build/rafflepress/resources/views/rafflepress-giveaway.php:232
 msgid "This giveaway is not currently running."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:594
+#: build/rafflepress/app/rafflepress.php:626
 msgid "Something appears to be wrong. Make sure you have entered your Twitter Username and that it is not the username of the Twitter account to Follow."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:618
+#: build/rafflepress/app/rafflepress.php:650
 msgid "Something appears to be wrong. Make sure you have entered your Twitter Username"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:612
+#: build/rafflepress/app/rafflepress.php:644
 msgid "It appears you are not following the Twitter User. Click the Twitter Follow Button and then Follow the User."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:171
+#: build/rafflepress/app/rafflepress.php:177
 msgid "Invalid Giveaway."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:175
+#: build/rafflepress/app/rafflepress.php:181
 msgid "Please enter a valid email."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:179
+#: build/rafflepress/app/rafflepress.php:185
 msgid "Please enter a name."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:225
+#: build/rafflepress/app/rafflepress.php:231
 msgid "Invalid Recaptcha"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:263
+#: build/rafflepress/app/rafflepress.php:269
 msgid "You have reached the maximum number of sign ups."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:86, build/rafflepress/resources/views/rafflepress-giveaway.php:116
+#: build/rafflepress/app/rafflepress.php:90, build/rafflepress/resources/views/rafflepress-giveaway.php:119
 msgid "Your email has been confirmed."
 msgstr ""
 
@@ -540,11 +544,15 @@ msgstr ""
 msgid "You do not have sufficient permissions to access the giveaway builder."
 msgstr ""
 
-#: build/rafflepress/app/settings.php:38
+#: build/rafflepress/app/settings.php:13
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: build/rafflepress/app/settings.php:51
 msgid "Error Updating Settings"
 msgstr ""
 
-#: build/rafflepress/app/settings.php:33
+#: build/rafflepress/app/settings.php:46
 msgid "Settings Updated"
 msgstr ""
 
@@ -556,7 +564,7 @@ msgstr ""
 msgid "You are not allowed to install plugins."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:29, build/rafflepress/app/includes/upgrade.php:169
+#: build/rafflepress/app/includes/upgrade.php:29, build/rafflepress/app/includes/upgrade.php:171
 msgid "You are not licensed."
 msgstr ""
 
@@ -564,15 +572,15 @@ msgstr ""
 msgid "Pro version is already installed."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:94
+#: build/rafflepress/app/includes/upgrade.php:96
 msgid "Could not install upgrade. Please download from rafflepress.com and install manually."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:131, build/rafflepress/app/includes/upgrade.php:137, build/rafflepress/app/includes/upgrade.php:189
+#: build/rafflepress/app/includes/upgrade.php:133, build/rafflepress/app/includes/upgrade.php:139, build/rafflepress/app/includes/upgrade.php:191
 msgid "Plugin installed & activated."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:193
+#: build/rafflepress/app/includes/upgrade.php:195
 msgid "Pro version installed but needs to be activated from the Plugins page inside your WordPress admin."
 msgstr ""
 
@@ -3118,10 +3126,10 @@ msgstr ""
 msgid "No Giveaway Found"
 msgstr ""
 
-#: build/rafflepress/resources/views/rafflepress-giveaway.php:242
+#: build/rafflepress/resources/views/rafflepress-giveaway.php:237
 msgid "This giveaway has ended."
 msgstr ""
 
-#: build/rafflepress/resources/views/rafflepress-giveaway.php:823
+#: build/rafflepress/resources/views/rafflepress-giveaway.php:820
 msgid "Preview All Actions"
 msgstr ""

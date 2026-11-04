@@ -56,7 +56,7 @@ function rafflepress_lite_upgrade_license() {
 
 	// Redirect.
 	$oth = hash( 'sha512', wp_rand() );
-	$hashed_oth = hash_mac( 'sha512', $oth, wp_salt() );
+	$hashed_oth = hash_hmac( 'sha512', $oth, wp_salt() );
 	update_option( 'rafflepress_one_click_upgrade', $oth );
 	$version  = RAFFLEPRESS_VERSION;
 	$file     = $license['body']->download_link;
@@ -91,6 +91,8 @@ add_action( 'wp_ajax_rafflepress_upgrade_license', 'rafflepress_upgrade_license'
  * Endpoint for one-click upgrade.
  */
 function rafflepress_lite_run_one_click_upgrade() {
+	global $wp_version;
+
 	$error = esc_html__( 'Could not install upgrade. Please download from rafflepress.com and install manually.', 'rafflepress' );
 
 	// Check DISALLOW_FILE_MODS constant
@@ -109,7 +111,7 @@ function rafflepress_lite_run_one_click_upgrade() {
 	if ( empty( $oth ) ) {
 		wp_send_json_error( $error );
 	}
-	if ( hash_mac( '512', $oth, wp_salt() ) !== $post_oth ) {
+	if ( ! hash_equals( hash_hmac( 'sha512', $oth, wp_salt() ), $post_oth ) ) {
 		wp_send_json_error( $error );
 	}
 	// Delete so cannot replay.

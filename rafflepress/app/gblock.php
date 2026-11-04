@@ -47,7 +47,8 @@ if ( ! function_exists( 'rafflepress_enqueue_block_editor_assets' ) ) {
 
 		global $wpdb;
 		$tablename = $wpdb->prefix . 'rafflepress_giveaways';
-		$sql       = "SELECT * FROM $tablename";
+		// Send only the fields that the block reads. The other columns hold server-only settings.
+		$sql       = "SELECT id,name FROM $tablename";
 		$sql      .= ' WHERE deleted_at is null';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 		$giveaways = $wpdb->get_results( $sql );

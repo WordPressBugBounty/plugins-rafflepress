@@ -36,7 +36,7 @@ function rafflepress_lite_add_rules() {
 function rafflepress_lite_add_custom_slug( $slug ) {
 	if ( ! empty( $slug ) ) {
 		add_rewrite_rule(
-			'^' . $slug . '/([0-9]+)/?',
+			'^' . preg_quote( $slug, '#' ) . '/([0-9]+)/?', // Match the slug as literal text.
 			'index.php?rafflepress_page=rafflepress_render&rafflepress_id=$matches[1]',
 			'top'
 		);

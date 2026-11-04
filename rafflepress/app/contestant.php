@@ -296,12 +296,8 @@ function rafflepress_lite_confirm_selected_contestants() {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 				$result    = $wpdb->query( $safe_sql );
 
-				// confirm any refer a friend entries if email confirmation enabled
-				$tablename = $wpdb->prefix . 'rafflepress_entries';
-				$sql       = 'UPDATE ' . $tablename . " SET deleted_at = NULL WHERE referrer_id IN ($format)";
-				$safe_sql  = $wpdb->prepare( $sql, $$ids );
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-				$result    = $wpdb->query( $safe_sql );
+				// Restore the pending refer a friend entries of these contestants.
+				rafflepress_lite_restore_pending_referrals( $ids );
 
 			} else {
 				global $wpdb;
@@ -319,12 +315,8 @@ function rafflepress_lite_confirm_selected_contestants() {
 					array( '%d' )
 				);
 
-				// confirm any refer a friend entries if email confirmation enabled
-				$tablename = $wpdb->prefix . 'rafflepress_entries';
-				$sql       = 'UPDATE ' . $tablename . ' SET deleted_at = NULL WHERE referrer_id = %d';
-				$safe_sql  = $wpdb->prepare( $sql, $_GET['ids'] );
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-				$result    = $wpdb->query( $safe_sql );
+				// Restore the pending refer a friend entries of this contestant.
+				rafflepress_lite_restore_pending_referrals( array( absint( $_GET['ids'] ) ) );
 
 			}
 
@@ -457,6 +449,9 @@ function rafflepress_lite_invalid_selected_contestants() {
 				$safe_sql  = $wpdb->prepare( $sql, $ids );
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 				$result    = $wpdb->query( $safe_sql );
+
+				// An invalid contestant gives no refer a friend entries.
+				rafflepress_lite_revoke_referrals( $ids );
 			} else {
 				global $wpdb;
 				$tablename = $wpdb->prefix . 'rafflepress_contestants';
@@ -476,6 +471,9 @@ function rafflepress_lite_invalid_selected_contestants() {
 					),
 					array( '%d' )
 				);
+
+				// An invalid contestant gives no refer a friend entries.
+				rafflepress_lite_revoke_referrals( array( absint( $_GET['ids'] ) ) );
 			}
 
 			wp_send_json( array( 'status' => true ) );
@@ -490,12 +488,20 @@ function rafflepress_lite_invalid_selected_contestants() {
 function rafflepress_lite_delete_invalid_contestants() {
 	if ( check_ajax_referer( 'rafflepress_lite_delete_invalid_contestants' ) ) {
 		if ( current_user_can( apply_filters( 'rafflepress_list_users_capability', 'list_users' ) ) ) {
+			// Delete only in the giveaway of the request.
+			$giveaway_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+			if ( empty( $giveaway_id ) ) {
+				wp_send_json( array( 'status' => false ) );
+			}
+
 			global $wpdb;
 			$tablename = $wpdb->prefix . 'rafflepress_contestants';
-			$sql       = "SELECT id FROM $tablename";
-			$sql      .= " WHERE status = 'invalid'";
+			$sql       = "SELECT id FROM $tablename WHERE giveaway_id = %d AND status = 'invalid'";
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-			$ids       = $wpdb->get_col( $sql );
+			$ids       = $wpdb->get_col( $wpdb->prepare( $sql, $giveaway_id ) );
+			if ( empty( $ids ) ) {
+				wp_send_json( array( 'status' => true ) );
+			}
 
 			$how_many     = count( $ids );
 			$placeholders = array_fill( 0, $how_many, '%d' );
@@ -512,6 +518,12 @@ function rafflepress_lite_delete_invalid_contestants() {
 			$tablename = $wpdb->prefix . 'rafflepress_entries';
 			$sql       = 'DELETE FROM ' . $tablename . " WHERE contestant_id IN ($format)";
 			$safe_sql  = $wpdb->prepare( $sql, $ids );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+			$result    = $wpdb->query( $safe_sql );
+
+			// Delete the refer a friend entries that these contestants earned for their inviters.
+			$sql       = 'DELETE FROM ' . $tablename . " WHERE giveaway_id = %d AND referrer_id IN ($format)";
+			$safe_sql  = $wpdb->prepare( $sql, array_merge( array( $giveaway_id ), $ids ) );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 			$result    = $wpdb->query( $safe_sql );
 

@@ -23,6 +23,7 @@ $rafflepress_basic_giveaway = '
     ],
     "webhook_items":[{ "txt": "Webhook " , "webhooks_url" :"","webhooks_request_format" :"json","webhooks_secret":"" , "header" : [{ "parameter_keys":"" , "parameter_value":""  }] }],
     "layout":"1",
+    "only_allow_remote_addr":true,
     "entry_options":[],
     "rules":"",
     "ends":"",

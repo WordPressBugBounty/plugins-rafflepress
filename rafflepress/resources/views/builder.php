@@ -132,9 +132,11 @@ if ( empty( $giveaway_id ) ) {
 }
 
 // Email integration logic
-$rafflepress_api_token = get_option( 'rafflepress_api_token' );
-$license_key           = get_option( 'rafflepress_api_key' );
-$email_integration_url = '';
+// The builder prints no API token, license key or site token for any user. The email
+// integration iframe opens a same-site AJAX URL. That handler gets a short-lived ticket.
+// The Vue app appends the action ID to the URL.
+$email_integration_url    = '';
+$email_integration_origin = '';
 
 // Pers
 $per = array();
@@ -216,30 +218,31 @@ var rafflepress_data =
 	<?php
 	echo json_encode(
 		array(
-			'api_token'             => $rafflepress_api_token,
-			'license_key'           => $license_key,
-			'page_path'             => 'rafflepress_lite',
-			'plugin_path'           => RAFFLEPRESS_PLUGIN_URL,
-			'total_entries'         => $total_entires,
-			'home_url'              => home_url(),
-			'upgrade_link'          => $rafflepress_upgrade_link,
-			'slug'                  => rafflepress_lite_get_slug(),
-			'giveaway'              => $giveaway,
-			'settings'              => $settings,
-			'entry_options'         => $entry_options,
-			'fonts'                 => $rafflepress_fonts,
-			'color_schemes'         => $rafflepress_color_schemes,
-			'rules_template'        => $rafflepress_rules,
-			'timezones'             => $timezones,
-			'times'                 => $times,
-			'has_refer_a_friend'    => $has_refer_a_friend,
-			'has_automatic_entry'   => $has_automatic_entry,
-			'email_integration_url' => $email_integration_url,
-			'temp_start_countdown'  => $temp_start_countdown,
-			'temp_end_countdown'    => $temp_end_countdown,
-			'per'                   => $per,
-			'inline_help_articles'  => $inline_help_articles,
-			'editor_edit'			=> $editor_edit,
+			'api_token'                => '',
+			'license_key'              => '',
+			'page_path'                => 'rafflepress_lite',
+			'plugin_path'              => RAFFLEPRESS_PLUGIN_URL,
+			'total_entries'            => $total_entires,
+			'home_url'                 => home_url(),
+			'upgrade_link'             => $rafflepress_upgrade_link,
+			'slug'                     => rafflepress_lite_get_slug(),
+			'giveaway'                 => $giveaway,
+			'settings'                 => $settings,
+			'entry_options'            => $entry_options,
+			'fonts'                    => $rafflepress_fonts,
+			'color_schemes'            => $rafflepress_color_schemes,
+			'rules_template'           => $rafflepress_rules,
+			'timezones'                => $timezones,
+			'times'                    => $times,
+			'has_refer_a_friend'       => $has_refer_a_friend,
+			'has_automatic_entry'      => $has_automatic_entry,
+			'email_integration_url'    => $email_integration_url,
+			'email_integration_origin' => $email_integration_origin,
+			'temp_start_countdown'     => $temp_start_countdown,
+			'temp_end_countdown'       => $temp_end_countdown,
+			'per'                      => $per,
+			'inline_help_articles'     => $inline_help_articles,
+			'editor_edit'              => $editor_edit,
 		)
 	);
 	?>

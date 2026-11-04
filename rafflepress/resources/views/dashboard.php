@@ -9,8 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once RAFFLEPRESS_PLUGIN_PATH . 'resources/views/backend-translations.php';
 
 
-$rafflepress_api_token = get_option( 'rafflepress_api_token' );
-$license_key           = get_option( 'rafflepress_api_key' );
+// Print the API token and the license key only for users who can manage the license.
+$rafflepress_can_manage_license = current_user_can( apply_filters( 'rafflepress_manage_options_capability', 'manage_options' ) );
+$rafflepress_api_token          = $rafflepress_can_manage_license ? get_option( 'rafflepress_api_token' ) : '';
+$license_key                    = $rafflepress_can_manage_license ? get_option( 'rafflepress_api_key' ) : '';
 
 $current_user = wp_get_current_user();
 $name         = ',';
@@ -85,7 +87,15 @@ var rafflepress_unarchive_selected_giveaways = "<?php echo esc_url_raw( $ajax_ur
 var rafflepress_delete_archived_giveaways = "<?php echo esc_url_raw( $ajax_url ); ?>";
 
 <?php
-$save_settings_ajax_url = html_entity_decode( wp_nonce_url( 'admin-ajax.php?action=rafflepress_lite_save_settings', 'rafflepress_lite_save_settings' ) );
+// Print a nonce for the settings and license actions only to users who may run them.
+$rp_settings_url = function ( $action ) {
+	$url = 'admin-ajax.php?action=' . $action;
+	if ( current_user_can( apply_filters( 'rafflepress_manage_options_capability', 'manage_options' ) ) ) {
+		$url = html_entity_decode( wp_nonce_url( $url, $action ) );
+	}
+	return $url;
+};
+$save_settings_ajax_url = $rp_settings_url( 'rafflepress_lite_save_settings' );
 ?>
 var rafflepress_save_settings_ajax_url = "<?php echo esc_url_raw( $save_settings_ajax_url ); ?>";
 
@@ -95,12 +105,12 @@ $dismiss_settings_lite_cta_ajax_url = html_entity_decode( wp_nonce_url( 'admin-a
 var rafflepress_dismiss_settings_lite_cta_url = "<?php echo esc_url_raw( $dismiss_settings_lite_cta_ajax_url ); ?>";
 
 <?php
-$save_api_key_ajax_url = html_entity_decode( wp_nonce_url( 'admin-ajax.php?action=rafflepress_lite_save_api_key', 'rafflepress_lite_save_api_key' ) );
+$save_api_key_ajax_url = $rp_settings_url( 'rafflepress_lite_save_api_key' );
 ?>
 var rafflepress_save_api_key_ajax_url = "<?php echo esc_url_raw( $save_api_key_ajax_url ); ?>";
 
 <?php
-$deactivate_api_key_ajax_url = html_entity_decode( wp_nonce_url( 'admin-ajax.php?action=rafflepress_lite_deactivate_api_key', 'rafflepress_lite_deactivate_api_key' ) );
+$deactivate_api_key_ajax_url = $rp_settings_url( 'rafflepress_lite_deactivate_api_key' );
 ?>
 var rafflepress_deactivate_api_key_ajax_url = "<?php echo esc_url_raw( $deactivate_api_key_ajax_url ); ?>";
 
@@ -182,7 +192,7 @@ var rafflepress_export_entries_url = "<?php echo esc_url_raw( $ajax_url ); ?>";
 
 <?php $rafflepress_settings = get_option( 'rafflepress_settings' ); ?>
 <?php
-$rafflepress_api_key = get_option( 'rafflepress_api_key' );
+$rafflepress_api_key = $rafflepress_can_manage_license ? get_option( 'rafflepress_api_key' ) : '';
 if ( $rafflepress_api_key === false ) {
 	$rafflepress_api_key = '';
 }

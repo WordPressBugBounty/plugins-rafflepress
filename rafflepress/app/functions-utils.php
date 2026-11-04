@@ -6,27 +6,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /**
- *  Get IP
+ * Get the visitor IP address.
+ *
+ * @param bool $only_allow_remote_addr Use only REMOTE_ADDR. Otherwise use the first valid
+ *                                     address of a forwarding header, then REMOTE_ADDR.
+ * @return string A valid IP address, or 127.0.0.1 when there is none.
  */
-function rafflepress_lite_get_ip($only_allow_remote_addr = false) {
-	 $ip = '';
-	if($only_allow_remote_addr == false){
-	if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) and strlen( $_SERVER['HTTP_X_FORWARDED_FOR'] ) > 6 ) {
-		$ip = wp_strip_all_tags( $_SERVER['HTTP_X_FORWARDED_FOR'] );
-	} elseif ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) and strlen( $_SERVER['HTTP_CLIENT_IP'] ) > 6 ) {
-		$ip = wp_strip_all_tags( $_SERVER['HTTP_CLIENT_IP'] );
-	} elseif ( ! empty( $_SERVER['REMOTE_ADDR'] ) and strlen( $_SERVER['REMOTE_ADDR'] ) > 6 ) {
-		$ip = wp_strip_all_tags( $_SERVER['REMOTE_ADDR'] );
-	}
-	}else{
-		if ( ! empty( $_SERVER['REMOTE_ADDR'] ) and strlen( $_SERVER['REMOTE_ADDR'] ) > 6 ) {
-			$ip = wp_strip_all_tags( $_SERVER['REMOTE_ADDR'] );
+function rafflepress_lite_get_ip( $only_allow_remote_addr = false ) {
+	$keys = $only_allow_remote_addr ? array( 'REMOTE_ADDR' ) : array( 'HTTP_X_FORWARDED_FOR', 'HTTP_CLIENT_IP', 'REMOTE_ADDR' );
+	foreach ( $keys as $key ) {
+		if ( empty( $_SERVER[ $key ] ) ) {
+			continue;
+		}
+		// A header can hold a list. Use the first valid address, without a port or brackets.
+		foreach ( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) ) as $ip ) {
+			$ip = preg_replace( '/^(\d+\.\d+\.\d+\.\d+):\d+$|^\[([^\]]+)\](?::\d+)?$/', '$1$2', trim( $ip ) );
+			if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+				return $ip;
+			}
 		}
 	}
-	if ( ! $ip ) {
-		$ip = '127.0.0.1';
-	}
-	return wp_strip_all_tags( $ip );
+	return '127.0.0.1';
 }
 
 /**
@@ -667,6 +667,55 @@ function rafflepress_lite_wp_insert_rows( $row_arrays = array(), $wp_table_name 
 		return true;
 	} else {
 		return false;
+	}
+}
+
+/**
+ * SQL condition for a Refer a Friend entry that waits for the friend's email confirmation.
+ * A pending entry has deleted_at earlier than created_at.
+ * An entry marked invalid stores the time it was marked, which is not earlier than created_at.
+ * An entry from version 1.12.27 or earlier is also pending when deleted_at is its UTC entry time minus 60 seconds.
+ * That second rule also matches an entry marked invalid in a short window after the entry time:
+ * about 60 seconds on a UTC server, and a few minutes at the time zone offset on a server west of UTC.
+ */
+function rafflepress_lite_pending_referral_sql() {
+	return "( referrer_id IS NOT NULL AND deleted_at IS NOT NULL AND ( deleted_at < created_at OR IFNULL( deleted_at BETWEEN CONVERT_TZ( created_at, @@session.time_zone, '+00:00' ) - INTERVAL 180 SECOND AND CONVERT_TZ( created_at, @@session.time_zone, '+00:00' ) + INTERVAL 60 SECOND, 0 ) ) )";
+}
+
+/**
+ * Make active the pending Refer a Friend entries that each friend earned for an inviter, in the friend's own giveaway.
+ */
+function rafflepress_lite_restore_pending_referrals( $contestant_ids ) {
+	rafflepress_lite_update_referrals( $contestant_ids, 'SET deleted_at = NULL WHERE ' . rafflepress_lite_pending_referral_sql() );
+}
+
+/**
+ * Mark invalid the active and pending Refer a Friend entries that each friend earned for an inviter, in the friend's own giveaway.
+ * Entries that are already invalid keep the time they were marked.
+ */
+function rafflepress_lite_revoke_referrals( $contestant_ids ) {
+	rafflepress_lite_update_referrals( $contestant_ids, 'SET deleted_at = NOW() WHERE ( deleted_at IS NULL OR ' . rafflepress_lite_pending_referral_sql() . ' )' );
+}
+
+/**
+ * Update the Refer a Friend entries that each friend earned for an inviter. Only entries in the friend's own giveaway change.
+ */
+function rafflepress_lite_update_referrals( $contestant_ids, $set_where ) {
+	global $wpdb;
+	$contestants_tablename = $wpdb->prefix . 'rafflepress_contestants';
+	$entries_tablename     = $wpdb->prefix . 'rafflepress_entries';
+
+	foreach ( array_unique( array_filter( array_map( 'absint', (array) $contestant_ids ) ) ) as $contestant_id ) {
+		$sql         = "SELECT giveaway_id FROM $contestants_tablename WHERE id = %d";
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+		$giveaway_id = $wpdb->get_var( $wpdb->prepare( $sql, $contestant_id ) );
+		if ( empty( $giveaway_id ) ) {
+			continue;
+		}
+
+		$sql = "UPDATE $entries_tablename $set_where AND giveaway_id = %d AND referrer_id = %d";
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+		$wpdb->query( $wpdb->prepare( $sql, $giveaway_id, $contestant_id ) );
 	}
 }
 

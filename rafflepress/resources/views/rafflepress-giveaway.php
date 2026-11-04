@@ -96,7 +96,7 @@ if ( ! empty( $_GET['confirm'] ) && ! empty( $_GET['id'] ) ) {
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 	$contestant = $wpdb->get_row( $safe_sql );
 
-	// confirm contestant
+	// confirm contestant. The link confirms only an unconfirmed contestant.
 	if ( ! empty( $contestant ) ) {
 		$tablename            = $wpdb->prefix . 'rafflepress_contestants';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
@@ -105,11 +105,14 @@ if ( ! empty( $_GET['confirm'] ) && ! empty( $_GET['id'] ) ) {
 			array(
 				'status' => 'confirmed',
 			),
-			array( 'id' => $contestant->id ),
+			array(
+				'id'     => $contestant->id,
+				'status' => 'unconfirmed',
+			),
 			array(
 				'%s',
 			),
-			array( '%d' )
+			array( '%d', '%s' )
 		);
 
 		if ( $contestant_confirmed ) {
@@ -117,17 +120,9 @@ if ( ! empty( $_GET['confirm'] ) && ! empty( $_GET['id'] ) ) {
 			setcookie( 'rafflepress_flash_' . $rafflepress_id, urlencode( $msg ), strtotime( '+60 days' ), '/' );
 			setcookie( 'rafflepress_hash_' . $rafflepress_id, urlencode( $contestant->id . '|' . $contestant->email ), strtotime( '+60 days' ), '/' );
 			setcookie( 'rafflepress_email', $contestant->email, strtotime( '+60 days' ), '/' );
-		}
 
-		// confirm any refer a friend entries if email confirmation enabled
-		$settings = json_decode( $giveaway->settings );
-		if ( ! empty( $settings->enable_confirmation_email ) ) {
-
-			$tablename = $wpdb->prefix . 'rafflepress_entries';
-			$sql       = 'UPDATE ' . $tablename . ' SET deleted_at = NULL WHERE referrer_id = %d';
-			$safe_sql  = $wpdb->prepare( $sql, $id );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-			$result    = $wpdb->query( $safe_sql );
+			// Restore the pending refer a friend entries of this contestant.
+			rafflepress_lite_restore_pending_referrals( array( $contestant->id ) );
 		}
 	}
 
@@ -298,6 +293,8 @@ if ( ! empty( $settings->entry_options ) ) {
 	foreach ( $settings->entry_options as $k => $v ) {
 		$v->show      = false;
 		$v->completed = false;
+		// The expected answer of a question stays on the server.
+		unset( $v->validate_answer );
 	}
 }
 

@@ -41,8 +41,12 @@ function rafflepress_lite_welcome_screen_do_activation_redirect() {
  */
 function rafflepress_lite_save_api_key( $api_key = null ) {
 	if ( check_ajax_referer( 'rafflepress_lite_save_api_key', '_wpnonce', false ) || ! empty( $api_key ) ) {
+		// A request from the settings page needs the settings capability. Internal calls pass a key that was already verified.
 		if ( empty( $api_key ) ) {
-			$api_key = $_POST['api_key'];
+			if ( ! current_user_can( apply_filters( 'rafflepress_manage_options_capability', 'manage_options' ) ) ) {
+				wp_send_json_error( array( 'message' => __( 'You are not allowed to change the license.', 'rafflepress' ) ), 403 );
+			}
+			$api_key = isset( $_POST['api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['api_key'] ) ) : '';
 		}
 
 		// get token and generate one if one does not exist

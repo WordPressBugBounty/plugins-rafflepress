@@ -211,9 +211,12 @@ function rafflepress_lite_db() {
 	}
 
 	$rafflepress_run_activation = get_option( 'rafflepress_run_activation' );
-	if ( version_compare( $rafflepress_lite_current_version, RAFFLEPRESS_VERSION ) === -1 || ! empty( $_GET['rafflepress_force_db_setup'] ) || $rafflepress_run_activation ) {
+	// Only a user who can manage options can force the setup. The version and activation checks apply to every admin request.
+	$rafflepress_force_db_setup = ! empty( $_GET['rafflepress_force_db_setup'] ) && current_user_can( apply_filters( 'rafflepress_manage_options_capability', 'manage_options' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The setup is idempotent. A bare support URL must keep working.
+	if ( version_compare( $rafflepress_lite_current_version, RAFFLEPRESS_VERSION ) === -1 || $rafflepress_force_db_setup || $rafflepress_run_activation ) {
 		// Upgrade db if new version
 		rafflepress_lite_db_setup();
+		rafflepress_lite_remove_export_dir();
 		$upgrade_complete = true;
 		if ( $rafflepress_run_activation ) {
 			update_option( 'rafflepress_run_activation', false );
@@ -223,6 +226,25 @@ function rafflepress_lite_db() {
 	if ( $upgrade_complete ) {
 		update_option( 'rafflepress_version', RAFFLEPRESS_VERSION );
 	}
+}
+
+/**
+ * Remove the export files of earlier versions, then the export folder when it is empty.
+ * Exports do not write files.
+ */
+function rafflepress_lite_remove_export_dir() {
+	$upload_dir = wp_get_upload_dir();
+	$dir        = trailingslashit( $upload_dir['basedir'] ) . 'rafflepressexport';
+	if ( ! is_dir( $dir ) || is_link( $dir ) ) {
+		return;
+	}
+	$names = scandir( $dir );
+	foreach ( $names ? $names : array() as $name ) {
+		if ( 'index.html' === $name || preg_match( '/^[0-9a-f]{32}$/', $name ) ) {
+			wp_delete_file( $dir . '/' . $name );
+		}
+	}
+	@rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors -- Removes the folder only when it is empty.
 }
 
 /**

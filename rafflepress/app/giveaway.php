@@ -1026,6 +1026,7 @@ function rafflepress_lite_save_giveaway() {
 
 		array_walk_recursive( $settings, 'rafflepress_lite_convert_string_to_boolean' );
 
+
 		if ( current_user_can('unfiltered_html') && current_user_can('administrator') ) {
 			// Allow unfiltered HTML for admins with unfiltered_html capability.
 			$settings = wp_json_encode( $settings );

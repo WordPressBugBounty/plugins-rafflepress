@@ -333,13 +333,19 @@ function rafflepress_lite_invalid_selected_entries() {
 function rafflepress_lite_delete_invalid_entries() {
 	if ( check_ajax_referer( 'rafflepress_lite_delete_invalid_entries' ) ) {
 		if ( current_user_can( apply_filters( 'rafflepress_list_users_capability', 'list_users' ) ) ) {
+			// Delete only in the giveaway of the request.
+			$giveaway_id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+			if ( empty( $giveaway_id ) ) {
+				wp_send_json( array( 'status' => false ) );
+			}
+
 			global $wpdb;
 
-			// Delete entries
+			// Delete the invalid entries. Pending refer a friend entries stay.
 			$tablename = $wpdb->prefix . 'rafflepress_entries';
-			$sql       = 'DELETE FROM ' . $tablename . ' WHERE deleted_at IS NOT NULL';
+			$sql       = 'DELETE FROM ' . $tablename . ' WHERE giveaway_id = %d AND deleted_at IS NOT NULL AND NOT ' . rafflepress_lite_pending_referral_sql();
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-			$result    = $wpdb->query( $sql );
+			$result    = $wpdb->query( $wpdb->prepare( $sql, $giveaway_id ) );
 
 			wp_send_json( array( 'status' => true ) );
 		}
