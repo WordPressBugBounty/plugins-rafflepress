@@ -55,9 +55,15 @@ function rafflepress_lite_upgrade_license() {
 	$license = rafflepress_lite_save_api_key( $license_key );
 
 	// Redirect.
-	$oth = hash( 'sha512', wp_rand() );
+	$oth        = hash( 'sha512', wp_rand() );
 	$hashed_oth = hash_hmac( 'sha512', $oth, wp_salt() );
-	update_option( 'rafflepress_one_click_upgrade', $oth );
+	update_option(
+		'rafflepress_one_click_upgrade',
+		array(
+			'token'   => $oth,
+			'created' => time(),
+		)
+	);
 	$version  = RAFFLEPRESS_VERSION;
 	$file     = $license['body']->download_link;
 	$siteurl  = admin_url();
@@ -106,12 +112,16 @@ function rafflepress_lite_run_one_click_upgrade() {
 	if ( empty( $post_oth ) || empty( $post_url ) ) {
 		wp_send_json_error( $error );
 	}
-	// Verify oth.
+	// Verify oth. A token works for one request in the 15 minutes after it is made.
 	$oth = get_option( 'rafflepress_one_click_upgrade' );
 	if ( empty( $oth ) ) {
 		wp_send_json_error( $error );
 	}
-	if ( ! hash_equals( hash_hmac( 'sha512', $oth, wp_salt() ), $post_oth ) ) {
+	if ( ! is_array( $oth ) || empty( $oth['token'] ) || empty( $oth['created'] ) || time() - (int) $oth['created'] > 15 * MINUTE_IN_SECONDS ) {
+		delete_option( 'rafflepress_one_click_upgrade' );
+		wp_send_json_error( $error );
+	}
+	if ( ! hash_equals( hash_hmac( 'sha512', (string) $oth['token'], wp_salt() ), $post_oth ) ) {
 		wp_send_json_error( $error );
 	}
 	// Delete so cannot replay.

@@ -368,57 +368,91 @@ function rafflepress_lite_pick_winners() {
 
 		$qualified = 'unconfirmed';
 
-		global $wpdb;
-		$winner = array();
-		for ( $k = 0; $k < $number_of_winners; $k++ ) {
-			$tablename_e = $wpdb->prefix . 'rafflepress_entries';
-			$tablename_c = $wpdb->prefix . 'rafflepress_contestants';
+		$giveaway_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		$winners     = rafflepress_lite_draw_winners( $giveaway_id, $number_of_winners, $qualified );
 
-			$sql  = 'SELECT id as entry_id ,contestant_id';
-			$sql .= " FROM $tablename_e";
-			$sql .= ' WHERE giveaway_id = %d ';
-			$sql .= ' AND deleted_at IS NULL ';
-			if ( $qualified == 'confirmed' ) {
-				$sql .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed') AND winner = 0)";
-			} else {
-				$sql .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed','unconfirmed') AND winner = 0)";
-			}
-			if ( function_exists( 'is_wpe' ) ) {
-				$sql_2   = 'SELECT count(id) as count';
-				 $sql_2 .= " FROM $tablename_e";
-				 $sql_2 .= ' WHERE giveaway_id = %d ';
-				 $sql_2 .= ' AND deleted_at IS NULL ';
-				if ( $qualified == 'confirmed' ) {
-					 $sql_2 .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed') AND winner = 0)";
-				} else {
-					 $sql_2 .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed','unconfirmed') AND winner = 0)";
-				}
-				$safe_sql_1         = $wpdb->prepare( $sql_2, $_GET['id'], $_GET['id'] );
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-				$num_of_contestants = $wpdb->get_var( $safe_sql_1 );
-				// Get random int
-				$random_int = wp_rand( 0, $num_of_contestants - 1 );
-				$sql       .= ' LIMIT %d,1';
-				$safe_sql   = $wpdb->prepare( $sql, $_GET['id'], $_GET['id'], $random_int );
-			} else {
-				$sql     .= ' ORDER BY RAND() ';
-				$sql     .= ' LIMIT %d';
-				$safe_sql = $wpdb->prepare( $sql, $_GET['id'], $_GET['id'], 1 );
-			}
-
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-			$winner = $wpdb->get_row( $safe_sql );
-			if ( ! empty( $winner ) ) {
-				$sql    = 'UPDATE ' . $tablename_c . ' SET winner = 1, winning_entry_id = ' . $winner->entry_id . ' WHERE id = ' . $winner->contestant_id;
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-				$result = $wpdb->query( $sql );
-			}
-		}
-
-		if ( ! empty( $winner ) ) {
+		// The dashboard shows success only when every requested winner was drawn.
+		if ( ! empty( $winners ) && count( $winners ) === absint( $number_of_winners ) ) {
 			wp_send_json( array( 'status' => true ) );
 		} else {
 			wp_send_json( array( 'status' => false ) );
 		}
 	}
+}
+
+/**
+ * Draw random winners for a giveaway. The dashboard and the pick-winners ability use it.
+ *
+ * @param int    $giveaway_id       The giveaway ID.
+ * @param int    $number_of_winners How many winners to draw.
+ * @param string $qualified         'confirmed' draws only from confirmed contestants.
+ *                                  'unconfirmed' draws from confirmed and unconfirmed contestants.
+ * @return array One object (entry_id, contestant_id) for each winner. It stops early when no contestant is left.
+ */
+function rafflepress_lite_draw_winners( $giveaway_id, $number_of_winners, $qualified ) {
+	global $wpdb;
+	$giveaway_id       = absint( $giveaway_id );
+	$number_of_winners = absint( $number_of_winners );
+	$winners           = array();
+
+	for ( $k = 0; $k < $number_of_winners; $k++ ) {
+		$tablename_e = $wpdb->prefix . 'rafflepress_entries';
+		$tablename_c = $wpdb->prefix . 'rafflepress_contestants';
+
+		$sql  = 'SELECT id as entry_id ,contestant_id';
+		$sql .= " FROM $tablename_e";
+		$sql .= ' WHERE giveaway_id = %d ';
+		$sql .= ' AND deleted_at IS NULL ';
+		if ( $qualified == 'confirmed' ) {
+			$sql .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed') AND winner = 0)";
+		} else {
+			$sql .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed','unconfirmed') AND winner = 0)";
+		}
+		if ( function_exists( 'is_wpe' ) ) {
+			$sql_2  = 'SELECT count(id) as count';
+			$sql_2 .= " FROM $tablename_e";
+			$sql_2 .= ' WHERE giveaway_id = %d ';
+			$sql_2 .= ' AND deleted_at IS NULL ';
+			if ( $qualified == 'confirmed' ) {
+				$sql_2 .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed') AND winner = 0)";
+			} else {
+				$sql_2 .= " AND contestant_id IN (SELECT id FROM $tablename_c WHERE giveaway_id = %d AND status IN ('confirmed','unconfirmed') AND winner = 0)";
+			}
+			$safe_sql_1         = $wpdb->prepare( $sql_2, $giveaway_id, $giveaway_id );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+			$num_of_contestants = $wpdb->get_var( $safe_sql_1 );
+			if ( empty( $num_of_contestants ) ) {
+				break;
+			}
+			// Get random int
+			$random_int = wp_rand( 0, $num_of_contestants - 1 );
+			$sql       .= ' LIMIT %d,1';
+			$safe_sql   = $wpdb->prepare( $sql, $giveaway_id, $giveaway_id, $random_int );
+		} else {
+			$sql     .= ' ORDER BY RAND() ';
+			$sql     .= ' LIMIT %d';
+			$safe_sql = $wpdb->prepare( $sql, $giveaway_id, $giveaway_id, 1 );
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+		$winner = $wpdb->get_row( $safe_sql );
+		if ( empty( $winner ) ) {
+			break;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+		$wpdb->update(
+			$tablename_c,
+			array(
+				'winner'           => 1,
+				'winning_entry_id' => absint( $winner->entry_id ),
+			),
+			array( 'id' => absint( $winner->contestant_id ) ),
+			array( '%d', '%d' ),
+			array( '%d' )
+		);
+		$winners[] = $winner;
+	}
+
+	return $winners;
 }

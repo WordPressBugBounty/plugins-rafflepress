@@ -77,42 +77,11 @@ function rafflepress_lite_create_giveaway_handler() {
 	// Set creation timestamp
 	update_user_meta( $user_id, '_rafflepress_creating_giveaway', time() );
 
-	global $wpdb;
-	$tablename = $wpdb->prefix . 'rafflepress_giveaways';
+	$giveaway = rafflepress_lite_insert_giveaway();
 
-	// Get app settings
-	$timezone = 'UTC';
-
-	// Create giveaway data
-	$starts = gmdate( 'c', strtotime( ' + 2 days' ) );
-	$ends   = gmdate( 'c', strtotime( ' + 16 days' ) );
-
-	require_once RAFFLEPRESS_PLUGIN_PATH . 'resources/giveaway-templates/basic-giveaway.php';
-	$settings           = json_decode( $rafflepress_basic_giveaway );
-	$settings->starts   = $starts;
-	$settings->ends     = $ends;
-	$settings->timezone = $timezone;
-	// Note: Don't store is_new in database - it's a runtime property
-	$settings           = wp_json_encode( $settings );
-
-	// Database insert with error handling
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-	$result = $wpdb->insert(
-		$tablename,
-		array(
-			'name'                => '',
-			'giveawaytemplate_id' => 'basic-giveaway',
-			'starts'              => null,
-			'ends'                => null,
-			'settings'            => $settings,
-			'uuid'                => wp_generate_uuid4(),
-		),
-		array( '%s', '%s', '%s', '%s', '%s', '%s' )
-	);
-
-	if ( $result === false ) {
+	if ( is_wp_error( $giveaway ) ) {
 		delete_user_meta( $user_id, '_rafflepress_creating_giveaway' );
-		$error_message = __( 'Failed to create giveaway. Please try again.', 'rafflepress' );
+		$error_message = $giveaway->get_error_message();
 		if ( $is_ajax ) {
 			wp_send_json_error( array( 'message' => $error_message ) );
 		} else {
@@ -120,18 +89,9 @@ function rafflepress_lite_create_giveaway_handler() {
 		}
 	}
 
-	$id = $wpdb->insert_id;
-	$giveaway_name = esc_html__( 'New Giveaway', 'rafflepress' ) . " (ID #$id)";
-
-	// Update name
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-	$wpdb->update(
-		$tablename,
-		array( 'name' => $giveaway_name ),
-		array( 'id' => $id ),
-		array( '%s' ),
-		array( '%d' )
-	);
+	$id            = $giveaway['id'];
+	$giveaway_name = $giveaway['name'];
+	$settings      = $giveaway['settings'];
 
 	// Clear creation timestamp
 	delete_user_meta( $user_id, '_rafflepress_creating_giveaway' );
@@ -169,6 +129,134 @@ function rafflepress_lite_create_giveaway_handler() {
 		wp_safe_redirect( $redirect_url );
 		exit();
 	}
+}
+
+/**
+ * Insert a giveaway from the basic template. The dashboard and the create-giveaway ability use it.
+ *
+ * @param string $name        The giveaway name. An empty name gives "New Giveaway (ID #N)".
+ * @param string $template_id The template ID to store.
+ * @return array|WP_Error The id, the name and the settings JSON of the new giveaway.
+ */
+function rafflepress_lite_insert_giveaway( $name = '', $template_id = 'basic-giveaway' ) {
+	global $wpdb;
+	$tablename = $wpdb->prefix . 'rafflepress_giveaways';
+
+	// Get app settings
+	$timezone = 'UTC';
+
+	// Create giveaway data
+	$starts = gmdate( 'c', strtotime( ' + 2 days' ) );
+	$ends   = gmdate( 'c', strtotime( ' + 16 days' ) );
+
+	// The template file only sets variables, so a second call in one request must load it again.
+	require RAFFLEPRESS_PLUGIN_PATH . 'resources/giveaway-templates/basic-giveaway.php';
+	$settings           = json_decode( $rafflepress_basic_giveaway );
+	$settings->starts   = $starts;
+	$settings->ends     = $ends;
+	$settings->timezone = $timezone;
+	// Note: Don't store is_new in database - it's a runtime property
+	$settings           = wp_json_encode( $settings );
+
+	// Database insert with error handling
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+	$result = $wpdb->insert(
+		$tablename,
+		array(
+			'name'                => $name,
+			'giveawaytemplate_id' => $template_id,
+			'starts'              => null,
+			'ends'                => null,
+			'settings'            => $settings,
+			'uuid'                => wp_generate_uuid4(),
+		),
+		array( '%s', '%s', '%s', '%s', '%s', '%s' )
+	);
+
+	if ( $result === false ) {
+		return new WP_Error( 'rafflepress_insert_failed', __( 'Failed to create giveaway. Please try again.', 'rafflepress' ), array( 'status' => 500 ) );
+	}
+
+	$id = $wpdb->insert_id;
+
+	if ( '' === $name ) {
+		$name = esc_html__( 'New Giveaway', 'rafflepress' ) . " (ID #$id)";
+
+		// Update name
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+		$wpdb->update(
+			$tablename,
+			array( 'name' => $name ),
+			array( 'id' => $id ),
+			array( '%s' ),
+			array( '%d' )
+		);
+	}
+
+	return array(
+		'id'       => $id,
+		'name'     => $name,
+		'settings' => $settings,
+	);
+}
+
+/**
+ * Start or end a giveaway now, or turn it on or off. The dashboard and the
+ * set-giveaway-status ability use it.
+ *
+ * @param int    $id     The giveaway ID.
+ * @param string $action One of start, end, enable or disable.
+ * @return true|WP_Error
+ */
+function rafflepress_lite_set_giveaway_status( $id, $action ) {
+	global $wpdb;
+	$tablename = $wpdb->prefix . 'rafflepress_giveaways';
+
+	if ( 'enable' === $action || 'disable' === $action ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+		$wpdb->update(
+			$tablename,
+			array( 'active' => 'enable' === $action ? 1 : 0 ),
+			array( 'id' => $id ),
+			array( '%d' ),
+			array( '%d' )
+		);
+		return true;
+	}
+
+	$field = 'start' === $action ? 'starts' : 'ends';
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+	$result = $wpdb->get_row( $wpdb->prepare( "SELECT settings FROM {$wpdb->prefix}rafflepress_giveaways WHERE id = %d", $id ) );
+	if ( empty( $result ) ) {
+		return new WP_Error( 'rafflepress_giveaway_not_found', __( 'The giveaway does not exist.', 'rafflepress' ), array( 'status' => 404 ) );
+	}
+
+	$now = gmdate( 'Y-m-d H:i:s', time() - 60 );
+
+	$settings = json_decode( $result->settings );
+	if ( ! is_object( $settings ) ) {
+		$settings = new stdClass();
+	}
+	$settings->$field = $now;
+	$settings         = wp_json_encode( $settings );
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+	$wpdb->update(
+		$tablename,
+		array(
+			$field     => $now,
+			'settings' => $settings,
+		),
+		array( 'id' => $id ),
+		array(
+			'%s',
+			'%s',
+		),
+		array( '%d' )
+	);
+
+	return true;
 }
 
 /*
@@ -694,34 +782,7 @@ function rafflepress_lite_start_giveaway() {
 			$id = absint( $_GET['id'] );
 		}
 
-		global $wpdb;
-		$tablename = $wpdb->prefix . 'rafflepress_giveaways';
-		$sql       = "SELECT * FROM $tablename";
-		$sql      .= ' WHERE id = %d';
-		$safe_sql  = $wpdb->prepare( $sql, $id );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-		$result    = $wpdb->get_row( $safe_sql );
-
-		$starts = gmdate( 'Y-m-d H:i:s', time() - 60 );
-
-		$settings         = json_decode( $result->settings );
-		$settings->starts = $starts;
-		$settings         = wp_json_encode( $settings );
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-		$r = $wpdb->update(
-			$tablename,
-			array(
-				'starts'   => $starts,
-				'settings' => $settings,
-			),
-			array( 'id' => $id ),
-			array(
-				'%s',
-				'%s',
-			),
-			array( '%d' )
-		);
+		rafflepress_lite_set_giveaway_status( $id, 'start' );
 
 		wp_send_json( array( 'status' => true ) );
 	}
@@ -739,35 +800,9 @@ function rafflepress_lite_end_giveaway() {
 			$id = absint( $_GET['id'] );
 		}
 
-		global $wpdb;
-		$tablename = $wpdb->prefix . 'rafflepress_giveaways';
-		$sql       = "SELECT * FROM $tablename";
-		$sql      .= ' WHERE id = %d';
-		$safe_sql  = $wpdb->prepare( $sql, $id );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-		$result    = $wpdb->get_row( $safe_sql );
+		rafflepress_lite_set_giveaway_status( $id, 'end' );
 
-		$ends = gmdate( 'Y-m-d H:i:s', time() - 60 );
-
-		$settings       = json_decode( $result->settings );
-		$settings->ends = $ends;
-		$settings       = wp_json_encode( $settings );
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-		$r = $wpdb->update(
-			$tablename,
-			array(
-				'ends'     => $ends,
-				'settings' => $settings,
-			),
-			array( 'id' => $id ),
-			array(
-				'%s',
-				'%s',
-			),
-			array( '%d' )
-		);
-		 wp_send_json( array( 'status' => true ) );
+		wp_send_json( array( 'status' => true ) );
 	}
 }
 
@@ -788,22 +823,8 @@ function rafflepress_lite_enable_disable_giveaway() {
 			$active = false;
 		}
 
-		// Get the giveaway of the id passed in.
-		global $wpdb;
-		$tablename = $wpdb->prefix . 'rafflepress_giveaways';
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
-		$r         = $wpdb->update(
-			$tablename,
-			array(
-				'active' => $active,
-			),
-			array( 'id' => $id ),
-			array(
-				'%d',
+		rafflepress_lite_set_giveaway_status( $id, $active ? 'enable' : 'disable' );
 
-			),
-			array( '%d' )
-		);
 		if ( $active ) {
 			wp_send_json( array( 'status' => 'enabled' ) );
 		} else {
@@ -925,11 +946,158 @@ function rafflepress_lite_sanitize_hex_color($color) {
 }
 
 /*
+ * Sanitize one entry option value by its key. Arrays and objects are walked.
+ */
+function rafflepress_lite_sanitize_entry_option_value( $value, $key, $parent = '' ) {
+	$is_url = 'url' === $key || '_url' === substr( $key, -4 ) || ( 'txt' === $key && 'posturls' === $parent ) || 'share_image' === $parent || in_array( $key, array( 'twitch_username', 'pinterest_username', 'linkedin_username' ), true );
+	$is_html = in_array( $key, array( 'question', 'confirm', 'instructions' ), true );
+	// Only these keys and list indexes hold nested data. Any other key holds a string.
+	$is_container = is_int( $key ) || in_array( $key, array( 'entry_options', 'posturls', 'share_image', 'choices' ), true );
+	if ( ! $is_container && ( is_array( $value ) || is_object( $value ) ) ) {
+		return '';
+	}
+	// A URL field or an HTML field holds a string. Any other type becomes an empty string.
+	if ( ( $is_url || $is_html ) && ! is_string( $value ) ) {
+		return '';
+	}
+	if ( is_array( $value ) ) {
+		foreach ( $value as $k => $v ) {
+			$value[ $k ] = rafflepress_lite_sanitize_entry_option_value( $v, $k, is_int( $key ) ? $parent : $key );
+		}
+		return $value;
+	}
+	if ( is_object( $value ) ) {
+		foreach ( get_object_vars( $value ) as $k => $v ) {
+			$value->$k = rafflepress_lite_sanitize_entry_option_value( $v, $k, is_int( $key ) ? $parent : $key );
+		}
+		return $value;
+	}
+	if ( ! is_string( $value ) ) {
+		return $value;
+	}
+	$key = (string) $key;
+	if ( $is_html ) {
+		return wp_kses_post( $value );
+	}
+	if ( $is_url ) {
+		return esc_url_raw( $value, array( 'http', 'https' ) );
+	}
+	// These fields hold multi-line text from a textarea.
+	if ( 'tweet' === $key || 'linkedin_share_text' === $key || 0 === strpos( $key, 'share_text_' ) ) {
+		return sanitize_textarea_field( $value );
+	}
+	return sanitize_text_field( $value );
+}
+
+/*
+ * Sanitize the giveaway settings of a user who may not save unfiltered HTML.
+ * $stored holds the saved settings array of the giveaway, or an empty array.
+ */
+function rafflepress_lite_sanitize_untrusted_settings( $settings_obj, $stored ) {
+	if ( isset( $settings_obj->prizes ) && ! is_array( $settings_obj->prizes ) ) {
+		$settings_obj->prizes = array();
+	}
+	if ( ! empty( $settings_obj->prizes ) ) {
+		foreach ( $settings_obj->prizes as $k => $v ) {
+			if ( ! is_object( $v ) ) {
+				unset( $settings_obj->prizes[ $k ] );
+				continue;
+			}
+			if ( ! empty( $v->name ) ) {
+				$settings_obj->prizes[ $k ]->name = is_string( $v->name ) ? wp_strip_all_tags( $v->name ) : '';
+			}
+			if ( ! empty( $v->description ) ) {
+				$settings_obj->prizes[ $k ]->description = is_string( $v->description ) ? wp_kses_post( $v->description ) : '';
+			}
+			if ( ! empty( $v->image ) ) {
+				$settings_obj->prizes[ $k ]->image = is_string( $v->image ) ? esc_url( $v->image ) : '';
+			}
+		}
+		$settings_obj->prizes = array_values( $settings_obj->prizes );
+	}
+
+	if ( ! empty( $settings_obj->button_color ) ) {
+		$settings_obj->button_color = rafflepress_lite_sanitize_hex_color( $settings_obj->button_color );
+	}
+
+	if ( ! empty( $settings_obj->page_background_color ) ) {
+		$settings_obj->page_background_color = rafflepress_lite_sanitize_hex_color( $settings_obj->page_background_color );
+	}
+
+	if ( ! empty( $settings_obj->gdpr_consent_text ) ) {
+		$settings_obj->gdpr_consent_text = is_string( $settings_obj->gdpr_consent_text ) ? wp_kses_post( $settings_obj->gdpr_consent_text ) : '';
+	}
+
+	if ( isset( $settings_obj->entry_options ) ) {
+		$settings_obj->entry_options = rafflepress_lite_sanitize_entry_option_value( $settings_obj->entry_options, 'entry_options' );
+
+		// A user who may not save unfiltered HTML cannot change embed code.
+		// Keep the stored value of the entry option with the same id and type. Drop any other.
+		$stored_embeds = array();
+		if ( ! empty( $stored['entry_options'] ) && is_array( $stored['entry_options'] ) ) {
+			foreach ( $stored['entry_options'] as $stored_eo ) {
+				if ( is_array( $stored_eo ) && isset( $stored_eo['id'], $stored_eo['type'], $stored_eo['post_embed'] ) && is_string( $stored_eo['id'] ) && is_string( $stored_eo['type'] ) && is_string( $stored_eo['post_embed'] ) ) {
+					$stored_embeds[ $stored_eo['type'] . '|' . $stored_eo['id'] ] = $stored_eo['post_embed'];
+				}
+			}
+		}
+		if ( is_array( $settings_obj->entry_options ) ) {
+			foreach ( $settings_obj->entry_options as $eo ) {
+				if ( ! is_object( $eo ) ) {
+					continue;
+				}
+				$eo_key = ( isset( $eo->id, $eo->type ) && is_string( $eo->id ) && is_string( $eo->type ) ) ? $eo->type . '|' . $eo->id : '';
+				if ( '' !== $eo_key && isset( $stored_embeds[ $eo_key ] ) ) {
+					$eo->post_embed = $stored_embeds[ $eo_key ];
+				} else {
+					unset( $eo->post_embed );
+				}
+			}
+		}
+	}
+
+	if ( isset( $settings_obj->rules ) ) {
+		$settings_obj->rules = is_string( $settings_obj->rules ) ? sanitize_textarea_field( $settings_obj->rules ) : '';
+	}
+
+	if ( isset( $settings_obj->redirect_url ) ) {
+		$settings_obj->redirect_url = is_string( $settings_obj->redirect_url ) ? esc_url_raw( $settings_obj->redirect_url, array( 'http', 'https' ) ) : '';
+	}
+
+	foreach ( array( 'affiliate_id', 'facebook_app_id', 'recaptcha_site_key' ) as $key ) {
+		if ( isset( $settings_obj->$key ) ) {
+			$settings_obj->$key = is_string( $settings_obj->$key ) ? sanitize_text_field( $settings_obj->$key ) : '';
+		}
+	}
+
+	// Keep a plain ID or an http(s) link. Drop a value that starts with any other URL scheme.
+	if ( isset( $settings_obj->affiliate_id ) && preg_match( '/^[\x00-\x20]*[a-z][a-z0-9+.\-]*:/i', $settings_obj->affiliate_id ) && ! preg_match( '/^[\x00-\x20]*https?:/i', $settings_obj->affiliate_id ) ) {
+		$settings_obj->affiliate_id = '';
+	}
+
+	// A user who may not save unfiltered HTML cannot change these fields. Keep the stored value.
+	foreach ( array( 'header_scripts', 'footer_scripts', 'custom_css', 'conversion_scripts' ) as $key ) {
+		if ( isset( $stored[ $key ] ) ) {
+			$settings_obj->$key = $stored[ $key ];
+		} else {
+			unset( $settings_obj->$key );
+		}
+	}
+
+	return $settings_obj;
+}
+
+/*
  * Save/Update Giveaway
  */
 
 function rafflepress_lite_save_giveaway() {
 	if ( check_ajax_referer( 'rafflepress_lite_save_giveaway' ) ) {
+
+		// Only users who can open the builder may save a giveaway.
+		if ( ! current_user_can( apply_filters( 'rafflepress_builder_capability', 'edit_others_posts' ) ) ) {
+			wp_send_json( array( 'msg' => __( 'You do not have permission to save giveaways.', 'rafflepress' ) ), 403 );
+		}
 
 
 		// Validate
@@ -1034,32 +1202,15 @@ function rafflepress_lite_save_giveaway() {
 			// Sanitize HTML for all other users.
 			$settings     = wp_json_encode( $settings );
 			$settings_obj = json_decode( $settings );
-
-			if ( ! empty( $settings_obj->prizes ) ) {
-				foreach ( $settings_obj->prizes as $k => $v ) {
-					if ( ! empty( $v->name ) ) {
-						$settings_obj->prizes[ $k ]->name = wp_strip_all_tags( $v->name );
-					}
-					if ( ! empty( $v->description ) ) {
-						$settings_obj->prizes[ $k ]->description = wp_kses_post( $v->description );
-					}
-					if ( ! empty( $v->image ) ) {
-						$settings_obj->prizes[ $k ]->image = esc_url( $v->image );
-					}
+			$stored       = array();
+			if ( ! empty( $_POST['giveaway_id'] ) ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
+				$stored = json_decode( (string) $wpdb->get_var( $wpdb->prepare( "SELECT settings FROM $tablename WHERE id = %d", absint( $_POST['giveaway_id'] ) ) ), true );
+				if ( ! is_array( $stored ) ) {
+					$stored = array();
 				}
 			}
-
-			if ( ! empty( $settings_obj->button_color) ) {
-				$settings_obj->button_color = rafflepress_lite_sanitize_hex_color( $settings_obj->button_color );
-			}
-
-			if ( ! empty( $settings_obj->page_background_color) ) {
-				$settings_obj->page_background_color = rafflepress_lite_sanitize_hex_color( $settings_obj->page_background_color );
-			}
-
-			if ( ! empty( $settings_obj->gdpr_consent_text ) ) {
-				$settings_obj->gdpr_consent_text = wp_kses_post( $settings_obj->gdpr_consent_text );
-			}
+			$settings_obj = rafflepress_lite_sanitize_untrusted_settings( $settings_obj, $stored );
 
 			$settings = wp_json_encode($settings_obj);
 		}

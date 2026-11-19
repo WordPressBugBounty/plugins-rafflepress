@@ -28,6 +28,11 @@ require_once RAFFLEPRESS_PLUGIN_PATH . 'app/cron.php';
 require_once RAFFLEPRESS_PLUGIN_PATH . 'app/notifications.php';
 require_once RAFFLEPRESS_PLUGIN_PATH . 'app/functions-inline-help.php';
 
+// Abilities API (WordPress 6.9 or later): RafflePress tasks for automation tools and AI agents.
+if ( function_exists( 'wp_register_ability' ) ) {
+	require_once RAFFLEPRESS_PLUGIN_PATH . 'app/abilities.php';
+}
+
 if ( function_exists( 'register_block_type' ) ) {
 	require_once RAFFLEPRESS_PLUGIN_PATH . 'app/gblock.php';
 }

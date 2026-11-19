@@ -38,8 +38,11 @@ function rafflepress_lite_welcome_screen_do_activation_redirect() {
 
 /**
  * Save API Key
+ *
+ * @param string|null $api_key         A key to verify. Null reads the key from the settings page request.
+ * @param bool        $return_response True returns the response and never sends JSON. The activate-license ability uses it.
  */
-function rafflepress_lite_save_api_key( $api_key = null ) {
+function rafflepress_lite_save_api_key( $api_key = null, $return_response = false ) {
 	if ( check_ajax_referer( 'rafflepress_lite_save_api_key', '_wpnonce', false ) || ! empty( $api_key ) ) {
 		// A request from the settings page needs the settings capability. Internal calls pass a key that was already verified.
 		if ( empty( $api_key ) ) {
@@ -100,6 +103,9 @@ function rafflepress_lite_save_api_key( $api_key = null ) {
 				'status' => 'false',
 				'msg'    => $response->get_error_message(),
 			);
+			if ( $return_response ) {
+				return $response;
+			}
 			wp_send_json( $response );
 		}
 
@@ -124,7 +130,7 @@ function rafflepress_lite_save_api_key( $api_key = null ) {
 			);
 		} else {
 			$api_msg = __( 'Invalid License Key.', 'rafflepress' );
-			if ( $body->message != 'Unauthenticated.' ) {
+			if ( ! empty( $body->message ) && $body->message != 'Unauthenticated.' ) {
 				$api_msg = $body->message;
 			}
 			update_option( 'rafflepress_license_name', '' );
@@ -141,7 +147,7 @@ function rafflepress_lite_save_api_key( $api_key = null ) {
 		}
 
 		// Send Response
-		if ( ! empty( $_POST['api_key'] ) ) {
+		if ( ! $return_response && ! empty( $_POST['api_key'] ) ) {
 			wp_send_json( $response );
 			exit;
 		} else {

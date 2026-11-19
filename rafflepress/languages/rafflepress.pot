@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: SeedProd <support@seedprod.com>\n"
 "Last-Translator: John Turner <john@seedprod.com>\n"
-"POT-Creation-Date: 2026-11-04 11:50+0000\n"
+"POT-Creation-Date: 2026-11-19 11:52+0000\n"
 "Report-Msgid-Bugs-To: https://seedprod.com/contact/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -16,6 +16,170 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: build/rafflepress/app/abilities.php:27, build/rafflepress/app/gblock.php:32
+msgid "RafflePress"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:28
+msgid "RafflePress giveaways, contestants and winners."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:50
+msgid "The giveaway template ID, for example basic_giveaway."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:59
+msgid "The start date in UTC (ISO 8601). Null for a draft."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:63
+msgid "The end date in UTC (ISO 8601). Null for a draft."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:76
+msgid "Get RafflePress Status"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:77
+msgid "Get the RafflePress version, the build (pro or lite), the licence state and the number of giveaways in each dashboard view."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:96
+msgid "The giveaway count in each dashboard view."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:121
+msgid "List Giveaways"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:122
+msgid "List the RafflePress giveaways, newest first, with their status, dates, entry count, contestant count and links. The view filter uses the same rules as the dashboard views."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:130
+msgid "The dashboard view to list. \"all\" lists every giveaway that is not archived. Default: all."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:135
+msgid "The page number. Default: 1."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:141
+msgid "The number of giveaways on each page. Default: 20."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:209
+msgid "Get Giveaway"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:210
+msgid "Get one RafflePress giveaway: its status, dates, timezone, prizes, entry actions, counts and winners."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:236
+msgid "Create Giveaway"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:237
+msgid "Create a draft giveaway from the Classic Giveaway template, as the dashboard does. Set the dates with rafflepress/update-giveaway. Add entry actions and design the giveaway in the builder at edit_url."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:267
+msgid "Change the name, the prize text or the dates of a giveaway. Pass starts and ends together, in the format YYYY-MM-DD. Fields that you do not pass keep their value."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:273
+msgid "Update Giveaway"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:291
+msgid "The prize text, in prize order. Item 1 changes prize 1. An item after the last prize adds a prize."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:298
+msgid "HTML is allowed."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:332
+msgid "Set Giveaway Status"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:333
+msgid "Start a scheduled giveaway now, end a running giveaway now, or turn a giveaway on or off. A disabled giveaway does not show to visitors."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:367
+msgid "List Contestants"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:368
+msgid "List the contestants of a giveaway, winners first, with their email, name, status and entry count."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:380
+msgid "Default: all."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:390
+msgid "Default: 20."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:438
+msgid "Pick 1 random winner for a giveaway from its confirmed and unconfirmed contestants, as the dashboard does. Each entry is one chance. A contestant who already won cannot win again."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:443
+msgid "Pick Winners"
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:642, build/rafflepress/app/giveaway.php:232
+msgid "The giveaway does not exist."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:797, build/rafflepress/app/abilities.php:835
+msgid "Enter a giveaway name."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:861
+msgid "Pass starts and ends together."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:866
+msgid "The timezone is not a PHP timezone, for example America/New_York."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:878, build/rafflepress/app/abilities.php:883
+msgid "A date is not valid."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:888
+msgid "The end must be after the start."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:909
+msgid "The giveaway was not saved. Please try again."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:933
+msgid "The giveaway is archived. Restore it on the dashboard first."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:940
+msgid "The giveaway has no dates. Set them with rafflepress/update-giveaway first."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:943
+msgid "The giveaway has ended. Set a later end date with rafflepress/update-giveaway first."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:946
+msgid "The giveaway has not started."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:1043
+msgid "No contestant can win. The giveaway has no entries from contestants who have not won yet."
+msgstr ""
 
 #. translators: 1: WordPress.org review page URL, 2: WordPress.org review page URL.
 #: build/rafflepress/app/bootstrap.php:365
@@ -228,20 +392,16 @@ msgstr ""
 msgid "Could not activate addon. Please activate from the Plugins page."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:977, build/rafflepress/app/giveaway.php:1343
+#: build/rafflepress/app/functions-utils.php:977, build/rafflepress/app/giveaway.php:1494
 msgid "Not Installed"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:971, build/rafflepress/app/giveaway.php:1337
+#: build/rafflepress/app/functions-utils.php:971, build/rafflepress/app/giveaway.php:1488
 msgid "Inactive"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:966, build/rafflepress/app/giveaway.php:1332
+#: build/rafflepress/app/functions-utils.php:966, build/rafflepress/app/giveaway.php:1483
 msgid "Active"
-msgstr ""
-
-#: build/rafflepress/app/gblock.php:32
-msgid "RafflePress"
 msgstr ""
 
 #: build/rafflepress/app/gblock.php:33
@@ -292,79 +452,83 @@ msgstr ""
 msgid "Please wait before creating another giveaway."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:115
+#: build/rafflepress/app/giveaway.php:177
 msgid "Failed to create giveaway. Please try again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:124
+#: build/rafflepress/app/giveaway.php:183
 msgid "New Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:283
+#: build/rafflepress/app/giveaway.php:371
 msgid "Draft - "
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:292, build/rafflepress/app/giveaway.php:1190, build/rafflepress/resources/emails/notification.php:129, build/rafflepress/resources/emails/notification.php:171, build/rafflepress/resources/views/backend-translations.php:106
+#: build/rafflepress/app/giveaway.php:380, build/rafflepress/app/giveaway.php:1341, build/rafflepress/resources/emails/notification.php:129, build/rafflepress/resources/emails/notification.php:171, build/rafflepress/resources/views/backend-translations.php:106
 msgid "Ended"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:289
+#: build/rafflepress/app/giveaway.php:377
 msgid "Running - Ends in"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:287
+#: build/rafflepress/app/giveaway.php:375
 msgid "Scheduled - Starts in"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:312, build/rafflepress/app/routes.php:300
+#: build/rafflepress/app/giveaway.php:400, build/rafflepress/app/routes.php:300
 msgid "Disabled"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:335
+#: build/rafflepress/app/giveaway.php:423
 msgid "Pre Launch Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:333
+#: build/rafflepress/app/giveaway.php:421
 msgid "Milestone Rewards Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:331
+#: build/rafflepress/app/giveaway.php:419
 msgid "Rewards Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:329
+#: build/rafflepress/app/giveaway.php:417
 msgid "Leaderboard Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:327, build/rafflepress/resources/views/backend-translations.php:544
+#: build/rafflepress/app/giveaway.php:415, build/rafflepress/resources/views/backend-translations.php:544
 msgid "Classic Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:341, build/rafflepress/app/giveaway.php:347
+#: build/rafflepress/app/giveaway.php:429, build/rafflepress/app/giveaway.php:435
 msgid "N/A"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:566
+#: build/rafflepress/app/giveaway.php:654
 msgid "Copy"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:860, build/rafflepress/app/giveaway.php:876
+#: build/rafflepress/app/giveaway.php:881, build/rafflepress/app/giveaway.php:897
 msgid "Sorry this url already exists. Please choose a new one."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:966
+#: build/rafflepress/app/giveaway.php:1099
+msgid "You do not have permission to save giveaways."
+msgstr ""
+
+#: build/rafflepress/app/giveaway.php:1134
 msgid "The giveaway settings could not be read. Please reload the page and save again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:987
+#: build/rafflepress/app/giveaway.php:1155
 msgid "The giveaway settings were incomplete, so nothing was saved. Please reload the page and try again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1108, build/rafflepress/app/giveaway.php:1124
+#: build/rafflepress/app/giveaway.php:1259, build/rafflepress/app/giveaway.php:1275
 msgid "Sorry the Page Permalink you assigned already exists. Please Choose a New Page Permalink under Settings > General"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1188
+#: build/rafflepress/app/giveaway.php:1339
 msgid "Starts in"
 msgstr ""
 
@@ -376,11 +540,11 @@ msgstr ""
 msgid "Upgrade PHP"
 msgstr ""
 
-#: build/rafflepress/app/license.php:47
+#: build/rafflepress/app/license.php:50
 msgid "You are not allowed to change the license."
 msgstr ""
 
-#: build/rafflepress/app/license.php:126
+#: build/rafflepress/app/license.php:132
 msgid "Invalid License Key."
 msgstr ""
 
@@ -564,7 +728,7 @@ msgstr ""
 msgid "You are not allowed to install plugins."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:29, build/rafflepress/app/includes/upgrade.php:171
+#: build/rafflepress/app/includes/upgrade.php:29, build/rafflepress/app/includes/upgrade.php:181
 msgid "You are not licensed."
 msgstr ""
 
@@ -572,15 +736,15 @@ msgstr ""
 msgid "Pro version is already installed."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:96
+#: build/rafflepress/app/includes/upgrade.php:102
 msgid "Could not install upgrade. Please download from rafflepress.com and install manually."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:133, build/rafflepress/app/includes/upgrade.php:139, build/rafflepress/app/includes/upgrade.php:191
+#: build/rafflepress/app/includes/upgrade.php:143, build/rafflepress/app/includes/upgrade.php:149, build/rafflepress/app/includes/upgrade.php:201
 msgid "Plugin installed & activated."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:195
+#: build/rafflepress/app/includes/upgrade.php:205
 msgid "Pro version installed but needs to be activated from the Plugins page inside your WordPress admin."
 msgstr ""
 
