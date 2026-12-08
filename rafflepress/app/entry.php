@@ -239,6 +239,14 @@ function rafflepress_lite_entries_get_views( $filter = null ) {
 
 
 /*
+ * The Entries screen groups rows by meta too, so a sibling update must match it. A NULL meta matches only NULL.
+ */
+function rafflepress_lite_entry_meta_match( $meta ) {
+	global $wpdb;
+	return null === $meta ? ' AND meta IS NULL' : $wpdb->prepare( ' AND meta = %s', $meta );
+}
+
+/*
 * Confirm Selected Entries
 */
 function rafflepress_lite_valid_selected_entries() {
@@ -270,7 +278,7 @@ function rafflepress_lite_valid_selected_entries() {
 
 					$tablename = $wpdb->prefix . 'rafflepress_entries';
 					$sql       = 'UPDATE ' . $tablename . ' SET deleted_at = NULL WHERE id != %d AND action_id = %s AND contestant_id = %d  AND created_at = %s';
-					$safe_sql  = $wpdb->prepare( $sql, $result->id, $result->action_id, $result->contestant_id, $result->created_at );
+					$safe_sql  = $wpdb->prepare( $sql, $result->id, $result->action_id, $result->contestant_id, $result->created_at ) . rafflepress_lite_entry_meta_match( $result->meta );
 					// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 					$result    = $wpdb->query( $safe_sql );
 				}
@@ -315,7 +323,7 @@ function rafflepress_lite_invalid_selected_entries() {
 
 					$tablename = $wpdb->prefix . 'rafflepress_entries';
 					$sql       = 'UPDATE ' . $tablename . ' SET deleted_at = now() WHERE id != %d AND action_id = %s AND contestant_id = %d AND created_at = %s';
-					$safe_sql  = $wpdb->prepare( $sql, $result->id, $result->action_id, $result->contestant_id, $result->created_at );
+					$safe_sql  = $wpdb->prepare( $sql, $result->id, $result->action_id, $result->contestant_id, $result->created_at ) . rafflepress_lite_entry_meta_match( $result->meta );
 					// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 					$result    = $wpdb->query( $safe_sql );
 				}

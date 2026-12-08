@@ -109,13 +109,12 @@ function rafflepress_lite_save_api_key( $api_key = null, $return_response = fals
 			wp_send_json( $response );
 		}
 
-		$body = wp_remote_retrieve_body( $response );
+		$body = json_decode( wp_remote_retrieve_body( $response ) );
 
-		if ( ! empty( $body ) ) {
-			$body = json_decode( $body );
-		}
+		// The server answers about a key with a 200 response and a JSON object. Anything else is a server error.
+		$answered = 200 === wp_remote_retrieve_response_code( $response ) && is_object( $body );
 
-		if ( ! empty( $body->valid ) && $body->valid == 'true' ) {
+		if ( $answered && ! empty( $body->valid ) && $body->valid == 'true' ) {
 			// Store API key
 			update_option( 'rafflepress_license_name', $body->plugin_name );
 			update_option( 'rafflepress_api_token', $body->api_token );
@@ -127,6 +126,12 @@ function rafflepress_lite_save_api_key( $api_key = null, $return_response = fals
 				'status' => 'true',
 				'msg'    => $body->message,
 				'body'   => $body,
+			);
+		} elseif ( ! $answered ) {
+			// Keep the stored license. No 'body' key tells the caller that the server gave no answer.
+			$response = array(
+				'status' => 'false',
+				'msg'    => __( 'We couldn\'t reach the license server, so your license was not changed. Please try again in a few minutes.', 'rafflepress' ),
 			);
 		} else {
 			$api_msg = __( 'Invalid License Key.', 'rafflepress' );

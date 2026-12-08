@@ -742,6 +742,20 @@ function rafflepress_lite_cu( $rper = null ) {
 }
 
 
+/**
+ * The URL of the current request. A request can omit the Host header, so the site host is the fallback.
+ *
+ * @param bool $with_query False drops the query string.
+ * @return string
+ */
+function rafflepress_lite_current_url( $with_query = true ) {
+	$scheme = isset( $_SERVER['HTTPS'] ) && 'on' === $_SERVER['HTTPS'] ? 'https' : 'http';
+	$host   = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : wp_parse_url( home_url(), PHP_URL_HOST );
+	$uri    = isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '/';
+
+	return $scheme . '://' . $host . ( $with_query ? $uri : strtok( $uri, '?' ) );
+}
+
 function rafflepress_lite_upgrade_link( $medium = 'link' ) {
 	return apply_filters( 'rafflepress_lite_upgrade_link', 'https://rafflepress.com/lite-upgrade/?utm_source=WordPress&utm_campaign=liteplugin&utm_medium=' . sanitize_key( apply_filters( 'rafflepress_lite_upgrade_link_medium', $medium ) ) );
 }

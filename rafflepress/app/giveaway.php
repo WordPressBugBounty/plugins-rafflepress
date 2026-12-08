@@ -61,26 +61,40 @@ function rafflepress_lite_create_giveaway_handler() {
 		}
 	}
 
-	// Duplicate prevention mechanism
+	// One user makes one giveaway at a time. A second request in the next 10 seconds gets the giveaway
+	// that the first request made, while that giveaway has no template.
+	global $wpdb;
 	$user_id = get_current_user_id();
-	$recent_creation = get_user_meta( $user_id, '_rafflepress_creating_giveaway', true );
-	
-	if ( $recent_creation && ( time() - $recent_creation < 10 ) ) {
-		$error_message = __( 'Please wait before creating another giveaway.', 'rafflepress' );
-		if ( $is_ajax ) {
-			wp_send_json_error( array( 'message' => $error_message ) );
-		} else {
-			wp_die( esc_html( $error_message ) );
+	$lock    = 'rafflepress_create_giveaway_' . $user_id;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- A MySQL named lock has no core API.
+	$wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) );
+
+	// Another request can write this value after the user meta cache loads.
+	wp_cache_delete( $user_id, 'user_meta' );
+	$recent   = get_user_meta( $user_id, '_rafflepress_creating_giveaway', true );
+	$giveaway = null;
+	if ( is_array( $recent ) && time() - $recent['time'] < 10 ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data.
+		$giveaway = $wpdb->get_row( $wpdb->prepare( "SELECT id, name, settings FROM {$wpdb->prefix}rafflepress_giveaways WHERE id = %d AND giveawaytemplate_id = 'basic-giveaway' AND deleted_at IS NULL", $recent['id'] ), ARRAY_A );
+	}
+	if ( ! $giveaway ) {
+		$giveaway = rafflepress_lite_insert_giveaway();
+		if ( ! is_wp_error( $giveaway ) ) {
+			update_user_meta(
+				$user_id,
+				'_rafflepress_creating_giveaway',
+				array(
+					'time' => time(),
+					'id'   => $giveaway['id'],
+				)
+			);
 		}
 	}
-	
-	// Set creation timestamp
-	update_user_meta( $user_id, '_rafflepress_creating_giveaway', time() );
 
-	$giveaway = rafflepress_lite_insert_giveaway();
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- A MySQL named lock has no core API.
+	$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 
 	if ( is_wp_error( $giveaway ) ) {
-		delete_user_meta( $user_id, '_rafflepress_creating_giveaway' );
 		$error_message = $giveaway->get_error_message();
 		if ( $is_ajax ) {
 			wp_send_json_error( array( 'message' => $error_message ) );
@@ -89,12 +103,9 @@ function rafflepress_lite_create_giveaway_handler() {
 		}
 	}
 
-	$id            = $giveaway['id'];
+	$id            = (int) $giveaway['id'];
 	$giveaway_name = $giveaway['name'];
 	$settings      = $giveaway['settings'];
-
-	// Clear creation timestamp
-	delete_user_meta( $user_id, '_rafflepress_creating_giveaway' );
 
 	if ( $is_ajax ) {
 		// Get the complete settings for AJAX response
@@ -238,7 +249,12 @@ function rafflepress_lite_set_giveaway_status( $id, $action ) {
 	if ( ! is_object( $settings ) ) {
 		$settings = new stdClass();
 	}
-	$settings->$field = $now;
+	// The builder Save reads the date as local time in the giveaway timezone, and adds the picked time. The offset keeps the moment exact.
+	$zone = ( ! empty( $settings->timezone ) && is_string( $settings->timezone ) && in_array( $settings->timezone, timezone_identifiers_list( DateTimeZone::ALL_WITH_BC ), true ) ) ? $settings->timezone : 'UTC';
+	$time = $field . '_time';
+
+	$settings->$field = date_create( $now, new DateTimeZone( 'UTC' ) )->setTimezone( new DateTimeZone( $zone ) )->format( 'c' );
+	$settings->$time  = '';
 	$settings         = wp_json_encode( $settings );
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
@@ -318,7 +334,8 @@ function rafflepress_lite_giveaway_datatable() {
 				$sql       .= ' AND deleted_at is null ';
 				$sql       .= ' AND  UTC_TIMESTAMP() > ends ';
 				$sql       .= ' AND  active = 1 ';
-				$sql       .= " AND  giveawaytemplate_id = 'basic_giveaway'";
+				// Add New stores basic-giveaway until the user picks a template.
+				$sql       .= " AND  giveawaytemplate_id IN ('basic_giveaway','basic-giveaway')";
 				$sql       .= " AND  NOT EXISTS (SELECT 1 FROM $tablename2 WHERE giveaway_id = $tablename.id AND winner = 1)";
 			}
 			if ( esc_sql( $filter ) == 'archived' ) {
@@ -519,7 +536,7 @@ function rafflepress_lite_giveaway_get_data_total( $filter = null ) {
 			$tablename2 = $wpdb->prefix . 'rafflepress_contestants';
 			$sql       .= ' AND  UTC_TIMESTAMP() > ends ';
 			$sql       .= ' AND  active = 1 ';
-			$sql       .= " AND  giveawaytemplate_id = 'basic_giveaway'";
+			$sql       .= " AND  giveawaytemplate_id IN ('basic_giveaway','basic-giveaway')";
 			$sql       .= " AND  NOT EXISTS (SELECT 1 FROM $tablename2 WHERE giveaway_id = $tablename.id AND winner = 1)";
 			$sql       .= ' AND deleted_at is null';
 		}
@@ -604,7 +621,7 @@ function rafflepress_lite_giveaway_get_views( $filter = null ) {
 	$sql       .= ' AND deleted_at is null ';
 	$sql       .= ' AND  UTC_TIMESTAMP() > ends ';
 	$sql       .= ' AND  active = 1 ';
-	$sql       .= " AND  giveawaytemplate_id = 'basic_giveaway'";
+	$sql       .= " AND  giveawaytemplate_id IN ('basic_giveaway','basic-giveaway')";
 	$sql       .= " AND  NOT EXISTS (SELECT 1 FROM $tablename2 WHERE giveaway_id = $tablename.id AND winner = 1)";
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
@@ -859,7 +876,7 @@ function rafflepress_lite_save_slug() {
 		global $wpdb;
 		$tablename = $wpdb->prefix . 'rafflepress_giveaways';
 
-		$giveaway_slug = sanitize_title( $_POST['giveaway_slug'] );
+		$giveaway_slug = isset( $_POST['giveaway_slug'] ) ? sanitize_title( $_POST['giveaway_slug'] ) : '';
 
 		// see if a slug exists for this giveaway
 		$sql             = "SELECT slug FROM $tablename WHERE id = %d";
@@ -1010,7 +1027,7 @@ function rafflepress_lite_sanitize_untrusted_settings( $settings_obj, $stored ) 
 				$settings_obj->prizes[ $k ]->description = is_string( $v->description ) ? wp_kses_post( $v->description ) : '';
 			}
 			if ( ! empty( $v->image ) ) {
-				$settings_obj->prizes[ $k ]->image = is_string( $v->image ) ? esc_url( $v->image ) : '';
+				$settings_obj->prizes[ $k ]->image = is_string( $v->image ) ? esc_url_raw( $v->image, array( 'http', 'https' ) ) : '';
 			}
 		}
 		$settings_obj->prizes = array_values( $settings_obj->prizes );
@@ -1165,7 +1182,7 @@ function rafflepress_lite_save_giveaway() {
 
 		//if (strpos($ends, "T") !== false) {
 			//$ends = substr($ends, 0, strpos($ends, 'T'));
-			$ends           = $ends . ' ' . $ends_time;
+			$ends           = rafflepress_lite_giveaway_date( $ends, $ends_time ) . ' ' . $ends_time;
 			$ends_timestamp = strtotime( $ends . ' ' . $timezone );
 			$ends_utc       = gmdate( 'Y-m-d H:i:s', $ends_timestamp );
 		//} else {
@@ -1174,7 +1191,7 @@ function rafflepress_lite_save_giveaway() {
 
 		//if (strpos($starts, "T") !== false) {
 			//$starts = substr($starts, 0, strpos($starts, 'T'));
-			$starts           = $starts . ' ' . $starts_time;
+			$starts           = rafflepress_lite_giveaway_date( $starts, $starts_time ) . ' ' . $starts_time;
 			$starts_timestamp = strtotime( $starts . ' ' . $timezone );
 			$starts_utc       = gmdate( 'Y-m-d H:i:s', $starts_timestamp );
 		//} else {
@@ -1188,9 +1205,9 @@ function rafflepress_lite_save_giveaway() {
 
 		$giveaway_name = sanitize_text_field( $_POST['giveaway_name'] );
 		if( empty( $giveaway_name ) ){
-			$giveaway_name = 'New Giveaway (ID#'.$_POST['giveaway_id'].')';
+			$giveaway_name = 'New Giveaway (ID#' . absint( $_POST['giveaway_id'] ) . ')';
 		}
-		$giveaway_slug = sanitize_title( $_POST['giveaway_slug'] );
+		$giveaway_slug = isset( $_POST['giveaway_slug'] ) ? sanitize_title( $_POST['giveaway_slug'] ) : '';
 
 		array_walk_recursive( $settings, 'rafflepress_lite_convert_string_to_boolean' );
 
@@ -1313,6 +1330,13 @@ function rafflepress_lite_save_giveaway() {
 }
  
 
+/*
+ * A new giveaway stores an ISO date. strtotime() rejects it when a picked time follows, so keep only its date part.
+ */
+function rafflepress_lite_giveaway_date( $date, $time ) {
+	return ( '' !== $time && false !== strpos( $date, 'T' ) ) ? substr( $date, 0, 10 ) : $date;
+}
+
 function rafflepress_lite_get_utc_offset() {
 	if ( check_ajax_referer( 'rafflepress_lite_get_utc_offset' ) ) {
 		$_POST = stripslashes_deep( $_POST );
@@ -1324,12 +1348,12 @@ function rafflepress_lite_get_utc_offset() {
 		$ends_time   = sanitize_text_field( $_POST['ends_time'] );
 
 		//$starts = substr($starts, 0, strpos($starts, 'T'));
-		$starts           = $starts . ' ' . $starts_time;
+		$starts           = rafflepress_lite_giveaway_date( $starts, $starts_time ) . ' ' . $starts_time;
 		$starts_timestamp = strtotime( $starts . ' ' . $timezone );
 		$starts_utc       = gmdate( 'Y-m-d H:i:s', $starts_timestamp );
 
 		//$ends = substr($ends, 0, strpos($ends, 'T'));
-		$ends           = $ends . ' ' . $ends_time;
+		$ends           = rafflepress_lite_giveaway_date( $ends, $ends_time ) . ' ' . $ends_time;
 		$ends_timestamp = strtotime( $ends . ' ' . $timezone );
 		$ends_utc       = gmdate( 'Y-m-d H:i:s', $ends_timestamp );
 

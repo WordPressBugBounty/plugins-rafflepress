@@ -52,7 +52,14 @@ function rafflepress_lite_upgrade_license() {
 	}
 
 	// Verify license key
-	$license = rafflepress_lite_save_api_key( $license_key );
+	$license = rafflepress_lite_save_api_key( $license_key, true );
+	if ( empty( $license['body']->download_link ) ) {
+		$message = esc_html__( 'Could not install upgrade. Please download from rafflepress.com and install manually.', 'rafflepress' );
+		if ( ( ! isset( $license['status'] ) || 'true' !== $license['status'] ) && ! empty( $license['msg'] ) ) {
+			$message = $license['msg'];
+		}
+		wp_send_json_error( array( 'message' => $message ) );
+	}
 
 	// Redirect.
 	$oth        = hash( 'sha512', wp_rand() );

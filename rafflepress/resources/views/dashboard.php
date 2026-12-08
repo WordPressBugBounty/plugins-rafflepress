@@ -257,7 +257,8 @@ var rafflepress_data_admin =
 			'dismiss_settings_lite_cta' => get_option( 'rafflepress_dismiss_settings_lite_cta' ),
 			'inline_help_articles'      => rafflepress_lite_fetch_inline_help_data(),
 			'rafflepress_nonce'         => $rafflepress_nonce,
-		)
+		),
+		JSON_HEX_TAG // Keep remote text from ending this script element.
 	);
 	?>
 						;

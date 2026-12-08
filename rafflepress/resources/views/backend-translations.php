@@ -159,12 +159,7 @@ $rp_backend_translations = array(
 	),
 	'txt_316' => __( 'To unlock more features consider', 'rafflepress' ),
 	'txt_317' => __( 'upgrading to PRO', 'rafflepress' ),
-	'txt_318' => __(
-		". As a valued RafflePress Lite user you'll receive
-    <strong>a discount off the regular price</strong>, automatically applied at
-    checkout!",
-		'rafflepress'
-	),
+	'txt_318' => __( '. Pay once and own it forever, with no yearly renewals.', 'rafflepress' ),
 	'txt_319' => __( 'If you already have a license key for', 'rafflepress' ),
 	'txt_320' => __( 'please enter it to Upgrade to the Pro Features.', 'rafflepress' ),
 	'txt_321' => __( 'License Key', 'rafflepress' ),

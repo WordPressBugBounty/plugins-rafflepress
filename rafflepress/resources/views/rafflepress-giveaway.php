@@ -47,21 +47,22 @@ if ( ! class_exists( 'rafflepress_lessc' ) ) {
 	require_once RAFFLEPRESS_PLUGIN_PATH . 'resources/giveaway-templates/google-fonts.php';
 
 	// check for facebook bot
-	$is_bot = false;
+	$is_bot     = false;
+	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? $_SERVER['HTTP_USER_AGENT'] : '';
 if (
-		strpos( $_SERVER['HTTP_USER_AGENT'], 'facebookexternalhit/' ) !== false ||
-		strpos( $_SERVER['HTTP_USER_AGENT'], 'Facebot' ) !== false
+		strpos( $user_agent, 'facebookexternalhit/' ) !== false ||
+		strpos( $user_agent, 'Facebot' ) !== false
 	) {
 	$is_bot = true;
 }
 
 if (
-		strpos( $_SERVER['HTTP_USER_AGENT'], 'WhatsApp' ) !== false
+		strpos( $user_agent, 'WhatsApp' ) !== false
 	) {
 	$is_bot = true;
 }
 
-	$actual_link = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+	$actual_link = rafflepress_lite_current_url();
 
 
 
@@ -79,7 +80,7 @@ if (
 	//$token = get_option('rafflepress_token');
 
 if ( empty( $giveaway ) ) {
-	wp_die( esc_html__( 'No Giveaway Found', 'rafflepress' ) );
+	wp_die( esc_html__( 'No Giveaway Found', 'rafflepress' ), '', array( 'response' => 404 ) );
 }
 
 

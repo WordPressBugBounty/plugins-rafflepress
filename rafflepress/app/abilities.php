@@ -435,7 +435,7 @@ function rafflepress_lite_register_abilities() {
 			'minimum' => 1,
 		),
 	);
-	$pick_winners_text       = __( 'Pick 1 random winner for a giveaway from its confirmed and unconfirmed contestants, as the dashboard does. Each entry is one chance. A contestant who already won cannot win again.', 'rafflepress' );
+	$pick_winners_text       = __( 'Pick 1 random winner for an ended giveaway from its confirmed and unconfirmed contestants, as the dashboard does. It refuses a giveaway that has not ended. Each entry is one chance. A contestant who already won cannot win again.', 'rafflepress' );
 
 	wp_register_ability(
 		'rafflepress/pick-winners',
@@ -700,7 +700,7 @@ function rafflepress_lite_ability_list_giveaways( $input = null ) {
 		'running'       => 'g.deleted_at IS NULL AND UTC_TIMESTAMP() > g.starts AND UTC_TIMESTAMP() < g.ends AND g.active = 1',
 		'upcoming'      => 'g.deleted_at IS NULL AND UTC_TIMESTAMP() < g.starts AND g.active = 1',
 		'ended'         => $ended,
-		'needs_winners' => $ended . " AND g.giveawaytemplate_id = 'basic_giveaway' AND NOT EXISTS (SELECT 1 FROM $contestants c WHERE c.giveaway_id = g.id AND c.winner = 1)",
+		'needs_winners' => $ended . " AND g.giveawaytemplate_id IN ('basic_giveaway','basic-giveaway') AND NOT EXISTS (SELECT 1 FROM $contestants c WHERE c.giveaway_id = g.id AND c.winner = 1)",
 		'archived'      => 'g.deleted_at IS NOT NULL',
 	);
 	$view  = ( ! empty( $input['view'] ) && isset( $views[ $input['view'] ] ) ) ? $input['view'] : 'all';
@@ -1030,8 +1030,13 @@ function rafflepress_lite_ability_pick_winners( $input ) {
 	rafflepress_lite_ability_prepare();
 
 	$giveaway_id = absint( $input['giveaway_id'] );
-	if ( ! rafflepress_lite_ability_get_giveaway_row( $giveaway_id ) ) {
+	$row         = rafflepress_lite_ability_get_giveaway_row( $giveaway_id );
+	if ( ! $row ) {
 		return rafflepress_lite_ability_not_found();
+	}
+	// The dashboard offers the draw only for an ended giveaway.
+	if ( 'ended' !== rafflepress_lite_ability_giveaway_status( $row ) ) {
+		return new WP_Error( 'rafflepress_giveaway_not_ended', __( 'This giveaway has not ended yet. You can pick winners after it ends.', 'rafflepress' ), array( 'status' => 409 ) );
 	}
 
 	// Lite draws 1 winner from confirmed and unconfirmed contestants, as its dashboard does.

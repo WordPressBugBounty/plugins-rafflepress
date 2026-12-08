@@ -2,8 +2,8 @@
 Contributors: seedprod, smub 
 Tags: giveaways, contests, sweepstakes, competition, loyalty, rewards, facebook, instagram, youtube, pinterest, twitter, giveaway, contest, social media, traffic, email list, website traffic, wordpress giveaway, lead generation, marketing, growth, poll, refer a friend, promotions, referral marketing, prize, engagement
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 1.13.0
+Tested up to: 7.2
+Stable tag: 1.13.1
 Requires PHP: 5.3.3
 License: GNU General Public License v2.0 or later
 

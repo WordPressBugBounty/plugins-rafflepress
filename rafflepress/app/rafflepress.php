@@ -48,7 +48,7 @@ function rafflepress_lite_giveaway_comment() {
  */
 
 function rafflepress_lite_giveaway_api() {
-	$method = sanitize_text_field( $_POST['method'] );
+	$method = isset( $_POST['method'] ) ? sanitize_text_field( $_POST['method'] ) : '';
 	if ( $method == 'return' ) {
 		// Vars
 		global $wpdb;
@@ -149,9 +149,10 @@ function rafflepress_lite_giveaway_api() {
 		$errors     = array();
 		$contestant = array();
 
-		$giveaway_id   = absint( $_POST['giveaway_id'] );
-		$email         = sanitize_email( $_POST['email'] );
-		$name          = sanitize_text_field( $_POST['name'] );
+		// A public request can omit each field.
+		$giveaway_id   = isset( $_POST['giveaway_id'] ) ? absint( $_POST['giveaway_id'] ) : 0;
+		$email         = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
+		$name          = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
 		$terms_consent = 0;
 		if ( ! empty( $_POST['terms_consent'] ) ) {
 			$terms_consent = 1;
@@ -193,7 +194,8 @@ function rafflepress_lite_giveaway_api() {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 			$is_running = $wpdb->get_row( $safe_sql );
 
-			if ( time() > strtotime( $is_running->starts ) && time() < strtotime( $is_running->ends ) ) {
+			// No row means that the giveaway does not exist. A draft has no dates.
+			if ( $is_running && time() > strtotime( (string) $is_running->starts ) && time() < strtotime( (string) $is_running->ends ) ) {
 			} else {
 				$errors[] = __( 'This giveaway is not currently running.', 'rafflepress' );
 			}
@@ -205,8 +207,8 @@ function rafflepress_lite_giveaway_api() {
 		$safe_sql      = $wpdb->prepare( $sql, $giveaway_id );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Direct query on a custom RafflePress table (no core API); real-time data or write op, so object caching is not applied.
 		$giveaway      = $wpdb->get_row( $safe_sql );
-		$settings      = json_decode( $giveaway->settings );
-		$entry_options = $settings->entry_options;
+		$settings      = $giveaway ? json_decode( (string) $giveaway->settings ) : null;
+		$entry_options = isset( $settings->entry_options ) ? $settings->entry_options : array();
 
 		// check recaptcha if enabled
 		if ( ! empty( $settings->enable_recaptcha ) && ! empty( $settings->recaptcha_site_key ) && ! empty( $settings->recaptcha_secret_key ) ) {
@@ -925,9 +927,9 @@ function rafflepress_lite_display_shortcode( $atts ) {
 	if ( ! empty( $_GET['rpr'] ) ) {
 		$ref = $_GET['rpr'];
 	}
-	$parent_url = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]" . strtok( $_SERVER['REQUEST_URI'], '?' );
+	$parent_url = rafflepress_lite_current_url( false );
 	if ( ! get_option( 'permalink_structure' ) ) {
-		$parent_url = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]" . $_SERVER['REQUEST_URI'];
+		$parent_url = rafflepress_lite_current_url();
 	}
 
 	ob_start();
@@ -1089,7 +1091,7 @@ function rafflepress_lite_display_gutenberg_shortcode( $atts ) {
 		$ref = $_GET['rpr'];
 	}
 
-	$parent_url = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]" . strtok( $_SERVER['REQUEST_URI'], '?' );
+	$parent_url = rafflepress_lite_current_url( false );
 	ob_start();
 
 	$style = '';

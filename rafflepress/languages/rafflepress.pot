@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: SeedProd <support@seedprod.com>\n"
 "Last-Translator: John Turner <john@seedprod.com>\n"
-"POT-Creation-Date: 2026-11-19 11:52+0000\n"
+"POT-Creation-Date: 2026-12-08 17:33+0000\n"
 "Report-Msgid-Bugs-To: https://seedprod.com/contact/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -126,14 +126,14 @@ msgid "Default: 20."
 msgstr ""
 
 #: build/rafflepress/app/abilities.php:438
-msgid "Pick 1 random winner for a giveaway from its confirmed and unconfirmed contestants, as the dashboard does. Each entry is one chance. A contestant who already won cannot win again."
+msgid "Pick 1 random winner for an ended giveaway from its confirmed and unconfirmed contestants, as the dashboard does. It refuses a giveaway that has not ended. Each entry is one chance. A contestant who already won cannot win again."
 msgstr ""
 
 #: build/rafflepress/app/abilities.php:443
 msgid "Pick Winners"
 msgstr ""
 
-#: build/rafflepress/app/abilities.php:642, build/rafflepress/app/giveaway.php:232
+#: build/rafflepress/app/abilities.php:642, build/rafflepress/app/giveaway.php:243
 msgid "The giveaway does not exist."
 msgstr ""
 
@@ -177,12 +177,16 @@ msgstr ""
 msgid "The giveaway has not started."
 msgstr ""
 
-#: build/rafflepress/app/abilities.php:1043
+#: build/rafflepress/app/abilities.php:1039
+msgid "This giveaway has not ended yet. You can pick winners after it ends."
+msgstr ""
+
+#: build/rafflepress/app/abilities.php:1048
 msgid "No contestant can win. The giveaway has no entries from contestants who have not won yet."
 msgstr ""
 
 #. translators: 1: WordPress.org review page URL, 2: WordPress.org review page URL.
-#: build/rafflepress/app/bootstrap.php:365
+#: build/rafflepress/app/bootstrap.php:367
 msgid "Please rate <strong>RafflePress</strong> <a href=\"%1$s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href=\"%2$s\" target=\"_blank\">WordPress.org</a> to help us spread the word. Thank you from the RafflePress team!"
 msgstr ""
 
@@ -216,11 +220,11 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: build/rafflepress/app/contestant.php:127, build/rafflepress/resources/views/backend-translations.php:194
+#: build/rafflepress/app/contestant.php:127, build/rafflepress/resources/views/backend-translations.php:189
 msgid "No"
 msgstr ""
 
-#: build/rafflepress/app/contestant.php:125, build/rafflepress/app/review.php:102, build/rafflepress/resources/views/backend-translations.php:193
+#: build/rafflepress/app/contestant.php:125, build/rafflepress/app/review.php:102, build/rafflepress/resources/views/backend-translations.php:188
 msgid "Yes"
 msgstr ""
 
@@ -236,35 +240,35 @@ msgstr ""
 msgid "Signed Up: "
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:68, build/rafflepress/resources/views/backend-translations.php:245
+#: build/rafflepress/app/functions-utils.php:68, build/rafflepress/resources/views/backend-translations.php:240
 msgid "Visit us on Facebook"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:73, build/rafflepress/resources/views/backend-translations.php:682
+#: build/rafflepress/app/functions-utils.php:73, build/rafflepress/resources/views/backend-translations.php:677
 msgid "Like our Page"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:79, build/rafflepress/resources/views/backend-translations.php:242
+#: build/rafflepress/app/functions-utils.php:79, build/rafflepress/resources/views/backend-translations.php:237
 msgid "Follow us on X ( Twitter )"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:84, build/rafflepress/resources/views/backend-translations.php:198, build/rafflepress/resources/views/frontend-translations.php:76
+#: build/rafflepress/app/functions-utils.php:84, build/rafflepress/resources/views/backend-translations.php:193, build/rafflepress/resources/views/frontend-translations.php:76
 msgid "Visit us on Instagram"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:89, build/rafflepress/resources/views/backend-translations.php:203
+#: build/rafflepress/app/functions-utils.php:89, build/rafflepress/resources/views/backend-translations.php:198
 msgid "Invent Your Own"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:94, build/rafflepress/resources/views/backend-translations.php:210
+#: build/rafflepress/app/functions-utils.php:94, build/rafflepress/resources/views/backend-translations.php:205
 msgid "Join an Email Newsletter"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:99, build/rafflepress/resources/views/backend-translations.php:218
+#: build/rafflepress/app/functions-utils.php:99, build/rafflepress/resources/views/backend-translations.php:213
 msgid "Answer a Question"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:104, build/rafflepress/resources/views/backend-translations.php:605
+#: build/rafflepress/app/functions-utils.php:104, build/rafflepress/resources/views/backend-translations.php:600
 msgid "Submit an Image"
 msgstr ""
 
@@ -272,75 +276,75 @@ msgstr ""
 msgid "Refer a Friend - Viral"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:114, build/rafflepress/resources/views/backend-translations.php:248
+#: build/rafflepress/app/functions-utils.php:114, build/rafflepress/resources/views/backend-translations.php:243
 msgid "Visit a YouTube Channel"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:119, build/rafflepress/resources/views/backend-translations.php:247
+#: build/rafflepress/app/functions-utils.php:119, build/rafflepress/resources/views/backend-translations.php:242
 msgid "Watch a Video"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:124, build/rafflepress/resources/views/backend-translations.php:709, build/rafflepress/resources/views/backend-translations.php:712, build/rafflepress/resources/views/frontend-translations.php:138
+#: build/rafflepress/app/functions-utils.php:124, build/rafflepress/resources/views/backend-translations.php:704, build/rafflepress/resources/views/backend-translations.php:707, build/rafflepress/resources/views/frontend-translations.php:138
 msgid "Follow us on TikTok"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:129, build/rafflepress/resources/views/backend-translations.php:810, build/rafflepress/resources/views/frontend-translations.php:153
+#: build/rafflepress/app/functions-utils.php:129, build/rafflepress/resources/views/backend-translations.php:805, build/rafflepress/resources/views/frontend-translations.php:153
 msgid "Follow us on WhatsApp"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:134, build/rafflepress/app/functions-utils.php:163, build/rafflepress/resources/views/backend-translations.php:710
+#: build/rafflepress/app/functions-utils.php:134, build/rafflepress/app/functions-utils.php:163, build/rafflepress/resources/views/backend-translations.php:705
 msgid "View TikTok Post / Video"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:139, build/rafflepress/resources/views/backend-translations.php:216, build/rafflepress/resources/views/frontend-translations.php:78
+#: build/rafflepress/app/functions-utils.php:139, build/rafflepress/resources/views/backend-translations.php:211, build/rafflepress/resources/views/frontend-translations.php:78
 msgid "Follow us on Pinterest"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:144, build/rafflepress/resources/views/backend-translations.php:667, build/rafflepress/resources/views/frontend-translations.php:113
+#: build/rafflepress/app/functions-utils.php:144, build/rafflepress/resources/views/backend-translations.php:662, build/rafflepress/resources/views/frontend-translations.php:113
 msgid "Follow us on LinkedIn"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:150, build/rafflepress/resources/views/backend-translations.php:687, build/rafflepress/resources/views/frontend-translations.php:133
+#: build/rafflepress/app/functions-utils.php:150, build/rafflepress/resources/views/backend-translations.php:682, build/rafflepress/resources/views/frontend-translations.php:133
 msgid "Follow us on Twitch"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:158, build/rafflepress/resources/views/backend-translations.php:186
+#: build/rafflepress/app/functions-utils.php:158, build/rafflepress/resources/views/backend-translations.php:181
 msgid "View Facebook Post / Video"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:168, build/rafflepress/resources/views/backend-translations.php:201
+#: build/rafflepress/app/functions-utils.php:168, build/rafflepress/resources/views/backend-translations.php:196
 msgid "View Instagram Post / Video"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:173, build/rafflepress/resources/views/backend-translations.php:522
+#: build/rafflepress/app/functions-utils.php:173, build/rafflepress/resources/views/backend-translations.php:517
 msgid "Automatic Entry"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:178, build/rafflepress/resources/views/backend-translations.php:804, build/rafflepress/resources/views/frontend-translations.php:139
+#: build/rafflepress/app/functions-utils.php:178, build/rafflepress/resources/views/backend-translations.php:799, build/rafflepress/resources/views/frontend-translations.php:139
 msgid "Visit us on G2"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:183, build/rafflepress/resources/views/backend-translations.php:805, build/rafflepress/resources/views/frontend-translations.php:140
+#: build/rafflepress/app/functions-utils.php:183, build/rafflepress/resources/views/backend-translations.php:800, build/rafflepress/resources/views/frontend-translations.php:140
 msgid "Visit us on Capterra"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:188, build/rafflepress/resources/views/backend-translations.php:806, build/rafflepress/resources/views/frontend-translations.php:141
+#: build/rafflepress/app/functions-utils.php:188, build/rafflepress/resources/views/backend-translations.php:801, build/rafflepress/resources/views/frontend-translations.php:141
 msgid "Visit us on Trustpilot"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:193, build/rafflepress/resources/views/backend-translations.php:235
+#: build/rafflepress/app/functions-utils.php:193, build/rafflepress/resources/views/backend-translations.php:230
 msgid "Tweet a Message"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:198, build/rafflepress/resources/views/backend-translations.php:683, build/rafflepress/resources/views/frontend-translations.php:155
+#: build/rafflepress/app/functions-utils.php:198, build/rafflepress/resources/views/backend-translations.php:678, build/rafflepress/resources/views/frontend-translations.php:155
 msgid "Share on Facebook"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:203, build/rafflepress/resources/views/backend-translations.php:244
+#: build/rafflepress/app/functions-utils.php:203, build/rafflepress/resources/views/backend-translations.php:239
 msgid "Visit a Page"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:208, build/rafflepress/resources/views/backend-translations.php:668, build/rafflepress/resources/views/frontend-translations.php:158
+#: build/rafflepress/app/functions-utils.php:208, build/rafflepress/resources/views/backend-translations.php:663, build/rafflepress/resources/views/frontend-translations.php:158
 msgid "Share on LinkedIn"
 msgstr ""
 
@@ -348,59 +352,59 @@ msgstr ""
 msgid "Polls & Surveys"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:219, build/rafflepress/resources/views/backend-translations.php:670
+#: build/rafflepress/app/functions-utils.php:219, build/rafflepress/resources/views/backend-translations.php:665
 msgid "Leave a Comment"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:224, build/rafflepress/resources/views/backend-translations.php:673
+#: build/rafflepress/app/functions-utils.php:224, build/rafflepress/resources/views/backend-translations.php:668
 msgid "Write a Blog Post"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:229, build/rafflepress/resources/views/backend-translations.php:676
+#: build/rafflepress/app/functions-utils.php:229, build/rafflepress/resources/views/backend-translations.php:671
 msgid "Subscribe to RSS Feed"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:234, build/rafflepress/resources/views/backend-translations.php:684, build/rafflepress/resources/views/frontend-translations.php:130
+#: build/rafflepress/app/functions-utils.php:234, build/rafflepress/resources/views/backend-translations.php:679, build/rafflepress/resources/views/frontend-translations.php:130
 msgid "Subscribe to Podcast"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:270, build/rafflepress/resources/views/backend-translations.php:465
+#: build/rafflepress/app/functions-utils.php:270, build/rafflepress/resources/views/backend-translations.php:460
 msgid "Select Time"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:876
+#: build/rafflepress/app/functions-utils.php:890
 msgid "Addon deactivated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:874
+#: build/rafflepress/app/functions-utils.php:888
 msgid "Plugin deactivated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:880
+#: build/rafflepress/app/functions-utils.php:894
 msgid "Could not deactivate the addon. Please deactivate from the Plugins page."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:910
+#: build/rafflepress/app/functions-utils.php:924
 msgid "Addon activated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:908
+#: build/rafflepress/app/functions-utils.php:922
 msgid "Plugin activated."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:915
+#: build/rafflepress/app/functions-utils.php:929
 msgid "Could not activate addon. Please activate from the Plugins page."
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:977, build/rafflepress/app/giveaway.php:1494
+#: build/rafflepress/app/functions-utils.php:991, build/rafflepress/app/giveaway.php:1518
 msgid "Not Installed"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:971, build/rafflepress/app/giveaway.php:1488
+#: build/rafflepress/app/functions-utils.php:985, build/rafflepress/app/giveaway.php:1512
 msgid "Inactive"
 msgstr ""
 
-#: build/rafflepress/app/functions-utils.php:966, build/rafflepress/app/giveaway.php:1483
+#: build/rafflepress/app/functions-utils.php:980, build/rafflepress/app/giveaway.php:1507
 msgid "Active"
 msgstr ""
 
@@ -420,7 +424,7 @@ msgstr ""
 msgid "Giveaway Settings"
 msgstr ""
 
-#: build/rafflepress/app/gblock.php:37, build/rafflepress/app/rafflepress.php:922, build/rafflepress/app/rafflepress.php:1085
+#: build/rafflepress/app/gblock.php:37, build/rafflepress/app/rafflepress.php:924, build/rafflepress/app/rafflepress.php:1087
 msgid "Giveaway"
 msgstr ""
 
@@ -428,15 +432,15 @@ msgstr ""
 msgid "RafflePress Giveaway Preview"
 msgstr ""
 
-#: build/rafflepress/app/gblock.php:133, build/rafflepress/resources/views/rafflepress-giveaway.php:817
+#: build/rafflepress/app/gblock.php:133, build/rafflepress/resources/views/rafflepress-giveaway.php:818
 msgid "Live Preview"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:47, build/rafflepress/app/giveaway.php:44, build/rafflepress/app/routes.php:370, build/rafflepress/app/routes.php:386
+#: build/rafflepress/app/giveaway.php:47, build/rafflepress/app/giveaway.php:44, build/rafflepress/app/routes.php:380, build/rafflepress/app/routes.php:396
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:48, build/rafflepress/app/routes.php:370, build/rafflepress/app/routes.php:387
+#: build/rafflepress/app/giveaway.php:48, build/rafflepress/app/routes.php:380, build/rafflepress/app/routes.php:397
 msgid "Security Error"
 msgstr ""
 
@@ -444,91 +448,87 @@ msgstr ""
 msgid "You do not have sufficient permissions to create giveaways."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:60, build/rafflepress/app/routes.php:398, build/rafflepress/resources/views/rafflepress-giveaway.php:36
+#: build/rafflepress/app/giveaway.php:60, build/rafflepress/app/routes.php:408, build/rafflepress/resources/views/rafflepress-giveaway.php:36
 msgid "Insufficient Permissions"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:69
-msgid "Please wait before creating another giveaway."
-msgstr ""
-
-#: build/rafflepress/app/giveaway.php:177
+#: build/rafflepress/app/giveaway.php:188
 msgid "Failed to create giveaway. Please try again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:183
+#: build/rafflepress/app/giveaway.php:194
 msgid "New Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:371
+#: build/rafflepress/app/giveaway.php:388
 msgid "Draft - "
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:380, build/rafflepress/app/giveaway.php:1341, build/rafflepress/resources/emails/notification.php:129, build/rafflepress/resources/emails/notification.php:171, build/rafflepress/resources/views/backend-translations.php:106
+#: build/rafflepress/app/giveaway.php:397, build/rafflepress/app/giveaway.php:1365, build/rafflepress/resources/emails/notification.php:129, build/rafflepress/resources/emails/notification.php:171, build/rafflepress/resources/views/backend-translations.php:106
 msgid "Ended"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:377
+#: build/rafflepress/app/giveaway.php:394
 msgid "Running - Ends in"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:375
+#: build/rafflepress/app/giveaway.php:392
 msgid "Scheduled - Starts in"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:400, build/rafflepress/app/routes.php:300
+#: build/rafflepress/app/giveaway.php:417, build/rafflepress/app/routes.php:310
 msgid "Disabled"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:423
+#: build/rafflepress/app/giveaway.php:440
 msgid "Pre Launch Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:421
+#: build/rafflepress/app/giveaway.php:438
 msgid "Milestone Rewards Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:419
+#: build/rafflepress/app/giveaway.php:436
 msgid "Rewards Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:417
+#: build/rafflepress/app/giveaway.php:434
 msgid "Leaderboard Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:415, build/rafflepress/resources/views/backend-translations.php:544
+#: build/rafflepress/app/giveaway.php:432, build/rafflepress/resources/views/backend-translations.php:539
 msgid "Classic Giveaway"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:429, build/rafflepress/app/giveaway.php:435
+#: build/rafflepress/app/giveaway.php:446, build/rafflepress/app/giveaway.php:452
 msgid "N/A"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:654
+#: build/rafflepress/app/giveaway.php:671
 msgid "Copy"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:881, build/rafflepress/app/giveaway.php:897
+#: build/rafflepress/app/giveaway.php:898, build/rafflepress/app/giveaway.php:914
 msgid "Sorry this url already exists. Please choose a new one."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1099
+#: build/rafflepress/app/giveaway.php:1116
 msgid "You do not have permission to save giveaways."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1134
+#: build/rafflepress/app/giveaway.php:1151
 msgid "The giveaway settings could not be read. Please reload the page and save again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1155
+#: build/rafflepress/app/giveaway.php:1172
 msgid "The giveaway settings were incomplete, so nothing was saved. Please reload the page and try again."
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1259, build/rafflepress/app/giveaway.php:1275
+#: build/rafflepress/app/giveaway.php:1276, build/rafflepress/app/giveaway.php:1292
 msgid "Sorry the Page Permalink you assigned already exists. Please Choose a New Page Permalink under Settings > General"
 msgstr ""
 
-#: build/rafflepress/app/giveaway.php:1339
+#: build/rafflepress/app/giveaway.php:1363
 msgid "Starts in"
 msgstr ""
 
@@ -544,59 +544,63 @@ msgstr ""
 msgid "You are not allowed to change the license."
 msgstr ""
 
-#: build/rafflepress/app/license.php:132
+#: build/rafflepress/app/license.php:137
 msgid "Invalid License Key."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:805, build/rafflepress/app/rafflepress.php:776
+#: build/rafflepress/app/license.php:134
+msgid "We couldn't reach the license server, so your license was not changed. Please try again in a few minutes."
+msgstr ""
+
+#: build/rafflepress/app/rafflepress.php:807, build/rafflepress/app/rafflepress.php:778
 msgid "Invalid Image"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:778
+#: build/rafflepress/app/rafflepress.php:780
 msgid "Image too large. Must be under 5MB"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:528
+#: build/rafflepress/app/rafflepress.php:530
 msgid "Invalid action token. Please refresh the page and try again."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:533, build/rafflepress/app/rafflepress.php:198, build/rafflepress/resources/views/rafflepress-giveaway.php:232
+#: build/rafflepress/app/rafflepress.php:535, build/rafflepress/app/rafflepress.php:200, build/rafflepress/resources/views/rafflepress-giveaway.php:233
 msgid "This giveaway is not currently running."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:626
+#: build/rafflepress/app/rafflepress.php:628
 msgid "Something appears to be wrong. Make sure you have entered your Twitter Username and that it is not the username of the Twitter account to Follow."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:650
+#: build/rafflepress/app/rafflepress.php:652
 msgid "Something appears to be wrong. Make sure you have entered your Twitter Username"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:644
+#: build/rafflepress/app/rafflepress.php:646
 msgid "It appears you are not following the Twitter User. Click the Twitter Follow Button and then Follow the User."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:177
+#: build/rafflepress/app/rafflepress.php:178
 msgid "Invalid Giveaway."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:181
+#: build/rafflepress/app/rafflepress.php:182
 msgid "Please enter a valid email."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:185
+#: build/rafflepress/app/rafflepress.php:186
 msgid "Please enter a name."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:231
+#: build/rafflepress/app/rafflepress.php:233
 msgid "Invalid Recaptcha"
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:269
+#: build/rafflepress/app/rafflepress.php:271
 msgid "You have reached the maximum number of sign ups."
 msgstr ""
 
-#: build/rafflepress/app/rafflepress.php:90, build/rafflepress/resources/views/rafflepress-giveaway.php:119
+#: build/rafflepress/app/rafflepress.php:90, build/rafflepress/resources/views/rafflepress-giveaway.php:120
 msgid "Your email has been confirmed."
 msgstr ""
 
@@ -640,71 +644,71 @@ msgstr ""
 msgid "I already did"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:130, build/rafflepress/app/routes.php:131
+#: build/rafflepress/app/routes.php:140, build/rafflepress/app/routes.php:141
 msgid "Giveaways"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:139, build/rafflepress/app/routes.php:140, build/rafflepress/resources/views/backend-translations.php:97
+#: build/rafflepress/app/routes.php:149, build/rafflepress/app/routes.php:150, build/rafflepress/resources/views/backend-translations.php:97
 msgid "Add New"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:148, build/rafflepress/app/routes.php:149, build/rafflepress/resources/views/backend-translations.php:433
+#: build/rafflepress/app/routes.php:158, build/rafflepress/app/routes.php:159, build/rafflepress/resources/views/backend-translations.php:428
 msgid "Settings"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:157, build/rafflepress/app/routes.php:158, build/rafflepress/resources/views/backend-translations.php:10
+#: build/rafflepress/app/routes.php:167, build/rafflepress/app/routes.php:168, build/rafflepress/resources/views/backend-translations.php:10
 msgid "About Us"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:167, build/rafflepress/app/routes.php:168
+#: build/rafflepress/app/routes.php:177, build/rafflepress/app/routes.php:178
 msgid "Get Pro"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:183, build/rafflepress/app/routes.php:184
+#: build/rafflepress/app/routes.php:193, build/rafflepress/app/routes.php:194
 msgid "Builder"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:240, build/rafflepress/app/routes.php:256, build/rafflepress/app/routes.php:349
+#: build/rafflepress/app/routes.php:250, build/rafflepress/app/routes.php:266, build/rafflepress/app/routes.php:359
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: build/rafflepress/app/routes.php:245
+#: build/rafflepress/app/routes.php:255
 msgid "This page should redirect automatically. Please try again."
 msgstr ""
 
-#: build/rafflepress/app/routes.php:297
+#: build/rafflepress/app/routes.php:307
 msgid "Debug Status"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:299
+#: build/rafflepress/app/routes.php:309
 msgid "Current status:"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:300
+#: build/rafflepress/app/routes.php:310
 msgid "Enabled"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:304
+#: build/rafflepress/app/routes.php:314
 msgid "Enable Debug"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:306
+#: build/rafflepress/app/routes.php:316
 msgid "Disable Debug"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:311
+#: build/rafflepress/app/routes.php:321
 msgid "Debug Log"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:314
+#: build/rafflepress/app/routes.php:324
 msgid "Clear Debug Log"
 msgstr ""
 
-#: build/rafflepress/app/routes.php:319
+#: build/rafflepress/app/routes.php:329
 msgid "No debug logs available."
 msgstr ""
 
-#: build/rafflepress/app/routes.php:397
+#: build/rafflepress/app/routes.php:407
 msgid "You do not have sufficient permissions to access the giveaway builder."
 msgstr ""
 
@@ -728,7 +732,7 @@ msgstr ""
 msgid "You are not allowed to install plugins."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:29, build/rafflepress/app/includes/upgrade.php:181
+#: build/rafflepress/app/includes/upgrade.php:29, build/rafflepress/app/includes/upgrade.php:188
 msgid "You are not licensed."
 msgstr ""
 
@@ -736,15 +740,15 @@ msgstr ""
 msgid "Pro version is already installed."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:102
+#: build/rafflepress/app/includes/upgrade.php:57, build/rafflepress/app/includes/upgrade.php:109
 msgid "Could not install upgrade. Please download from rafflepress.com and install manually."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:143, build/rafflepress/app/includes/upgrade.php:149, build/rafflepress/app/includes/upgrade.php:201
+#: build/rafflepress/app/includes/upgrade.php:150, build/rafflepress/app/includes/upgrade.php:156, build/rafflepress/app/includes/upgrade.php:208
 msgid "Plugin installed & activated."
 msgstr ""
 
-#: build/rafflepress/app/includes/upgrade.php:205
+#: build/rafflepress/app/includes/upgrade.php:212
 msgid "Pro version installed but needs to be activated from the Plugins page inside your WordPress admin."
 msgstr ""
 
@@ -1017,7 +1021,7 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:82, build/rafflepress/resources/views/backend-translations.php:516, build/rafflepress/resources/views/frontend-translations.php:95
+#: build/rafflepress/resources/views/backend-translations.php:82, build/rafflepress/resources/views/backend-translations.php:511, build/rafflepress/resources/views/frontend-translations.php:95
 msgid "Name"
 msgstr ""
 
@@ -1193,7 +1197,7 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:131, build/rafflepress/resources/views/backend-translations.php:430
+#: build/rafflepress/resources/views/backend-translations.php:131, build/rafflepress/resources/views/backend-translations.php:425
 msgid "Details"
 msgstr ""
 
@@ -1217,7 +1221,7 @@ msgstr ""
 msgid "Entries Deleted"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:138, build/rafflepress/resources/views/backend-translations.php:337, build/rafflepress/resources/views/backend-translations.php:435
+#: build/rafflepress/resources/views/backend-translations.php:138, build/rafflepress/resources/views/backend-translations.php:332, build/rafflepress/resources/views/backend-translations.php:430
 msgid "General"
 msgstr ""
 
@@ -1257,7 +1261,7 @@ msgstr ""
 msgid "Saved!"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:149, build/rafflepress/resources/views/backend-translations.php:489
+#: build/rafflepress/resources/views/backend-translations.php:149, build/rafflepress/resources/views/backend-translations.php:484
 msgid "Could not be saved. Please contact Support if you continue to experience this issue."
 msgstr ""
 
@@ -1284,544 +1288,541 @@ msgid "upgrading to PRO"
 msgstr ""
 
 #: build/rafflepress/resources/views/backend-translations.php:162
-msgid ""
-". As a valued RafflePress Lite user you'll receive\n"
-"    <strong>a discount off the regular price</strong>, automatically applied at\n"
-"    checkout!"
+msgid ". Pay once and own it forever, with no yearly renewals."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:168
+#: build/rafflepress/resources/views/backend-translations.php:163
 msgid "If you already have a license key for"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:169
+#: build/rafflepress/resources/views/backend-translations.php:164
 msgid "please enter it to Upgrade to the Pro Features."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:170
+#: build/rafflepress/resources/views/backend-translations.php:165
 msgid "License Key"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:171
+#: build/rafflepress/resources/views/backend-translations.php:166
 msgid "Enter Your License Key Here"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:172
+#: build/rafflepress/resources/views/backend-translations.php:167
 msgid "Recheck Key"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:173
+#: build/rafflepress/resources/views/backend-translations.php:168
 msgid "Verify Key"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:174
+#: build/rafflepress/resources/views/backend-translations.php:169
 msgid "Deactivate Key"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:175
+#: build/rafflepress/resources/views/backend-translations.php:170
 msgid "Connect to RafflePress"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:176
+#: build/rafflepress/resources/views/backend-translations.php:171
 msgid "You currently have the"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:177
+#: build/rafflepress/resources/views/backend-translations.php:172
 msgid "license"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:178
+#: build/rafflepress/resources/views/backend-translations.php:173
 msgid "Default Timezone"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:179
+#: build/rafflepress/resources/views/backend-translations.php:174
 msgid ""
 "Manage integrations with popular providers such as\n"
 "    Constant Contact, MailChimp, Zapier, and more."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:184
+#: build/rafflepress/resources/views/backend-translations.php:179
 msgid "Create Your First Giveaway"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:185
+#: build/rafflepress/resources/views/backend-translations.php:180
 msgid "Read the Full Guide"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:187
+#: build/rafflepress/resources/views/backend-translations.php:182
 msgid "Title"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:188
+#: build/rafflepress/resources/views/backend-translations.php:183
 msgid "The Title is what the user will see on the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:189
+#: build/rafflepress/resources/views/backend-translations.php:184
 msgid "Value"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:190
+#: build/rafflepress/resources/views/backend-translations.php:185
 msgid "The Value is how many entries the user will receive for completing the action."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:191
+#: build/rafflepress/resources/views/backend-translations.php:186
 msgid "Make Mandatory"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:192
+#: build/rafflepress/resources/views/backend-translations.php:187
 msgid "The Mandatory option will make the action required before the user can access other actions."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:195
+#: build/rafflepress/resources/views/backend-translations.php:190
 msgid "Allow Daily Entries"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:196
+#: build/rafflepress/resources/views/backend-translations.php:191
 msgid "The Daily Entries option will allows users to come back every day to earn entries."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:197
+#: build/rafflepress/resources/views/backend-translations.php:192
 msgid "Facebook Post or Video URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:199
+#: build/rafflepress/resources/views/backend-translations.php:194
 msgid "Instagram URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:200
+#: build/rafflepress/resources/views/backend-translations.php:195
 msgid "URL must start with:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:202
+#: build/rafflepress/resources/views/backend-translations.php:197
 msgid "Instagram Post Embed Code"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:204
+#: build/rafflepress/resources/views/backend-translations.php:199
 msgid "Briefly describe what users should do: (HTML is allowed)"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:205
+#: build/rafflepress/resources/views/backend-translations.php:200
 msgid ""
 "Explain what information you need to confirm the\n"
 "    action:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:211
+#: build/rafflepress/resources/views/backend-translations.php:206
 msgid "Display Opt-in Confirmation Checkbox"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:212
+#: build/rafflepress/resources/views/backend-translations.php:207
 msgid "Opt-in Confirmation Description"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:213
+#: build/rafflepress/resources/views/backend-translations.php:208
 msgid "Please goto the"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:214
+#: build/rafflepress/resources/views/backend-translations.php:209
 msgid "Settings Page"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:215
+#: build/rafflepress/resources/views/backend-translations.php:210
 msgid "and enter a valid License Key to use this feature."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:217
+#: build/rafflepress/resources/views/backend-translations.php:212
 msgid "Pinterest Profile URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:219
+#: build/rafflepress/resources/views/backend-translations.php:214
 msgid "Question"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:220
+#: build/rafflepress/resources/views/backend-translations.php:215
 msgid "Enter the question you want to ask your users."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:221
+#: build/rafflepress/resources/views/backend-translations.php:216
 msgid "Refer a Friend"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:222
+#: build/rafflepress/resources/views/backend-translations.php:217
 msgid "Share On"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:223
+#: build/rafflepress/resources/views/backend-translations.php:218
 msgid "Allow users to share with one click on the selected social media platforms."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:224
+#: build/rafflepress/resources/views/backend-translations.php:219
 msgid "Facebook Share Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:225
+#: build/rafflepress/resources/views/backend-translations.php:220
 msgid "Share Text"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:226
+#: build/rafflepress/resources/views/backend-translations.php:221
 msgid "Share Image"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:227
+#: build/rafflepress/resources/views/backend-translations.php:222
 msgid "Recommended Image Size"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:228
+#: build/rafflepress/resources/views/backend-translations.php:223
 msgid "Current Image Preview"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:229
+#: build/rafflepress/resources/views/backend-translations.php:224
 msgid "X ( Twitter ) Share Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:230
+#: build/rafflepress/resources/views/backend-translations.php:225
 msgid "Pinterest Share Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:231
+#: build/rafflepress/resources/views/backend-translations.php:226
 msgid "LinkedIn Share Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:232
+#: build/rafflepress/resources/views/backend-translations.php:227
 msgid "Email Share Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:233
+#: build/rafflepress/resources/views/backend-translations.php:228
 msgid "Share Subject"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:234
+#: build/rafflepress/resources/views/backend-translations.php:229
 msgid "Share Message"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:236
+#: build/rafflepress/resources/views/backend-translations.php:231
 msgid "Enter the message you want your users to Tweet."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:237
+#: build/rafflepress/resources/views/backend-translations.php:232
 msgid ""
 "Leave Tweet blank to allow the contestant to tweet any\n"
 "    message."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:243
+#: build/rafflepress/resources/views/backend-translations.php:238
 msgid "Username"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:246
+#: build/rafflepress/resources/views/backend-translations.php:241
 msgid "Facebook Page URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:249
+#: build/rafflepress/resources/views/backend-translations.php:244
 msgid "Publish Options for"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:250
+#: build/rafflepress/resources/views/backend-translations.php:245
 msgid ""
 "You're almost done. To share this giveaway, use one of the\n"
 "    publish options below:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:255
+#: build/rafflepress/resources/views/backend-translations.php:250
 msgid "RafflePress WordPress Block"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:256
+#: build/rafflepress/resources/views/backend-translations.php:251
 msgid ""
 "Use the RafflePress Block to embed the giveaway\n"
 "    widget in your WordPress post or page (new WordPress\n"
 "    block editor)."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:262
+#: build/rafflepress/resources/views/backend-translations.php:257
 msgid "WordPress Shortcode"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:263
+#: build/rafflepress/resources/views/backend-translations.php:258
 msgid ""
 "Use the RafflePress shortcode to embed the giveaway\n"
 "    in Classic Editor, Sidebar widgets, or inside your\n"
 "    WordPress theme."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:269
+#: build/rafflepress/resources/views/backend-translations.php:264
 msgid "Giveaway Landing Page"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:270
+#: build/rafflepress/resources/views/backend-translations.php:265
 msgid ""
 "Share your distraction-free Giveaway Landing Page\n"
 "    that's optimized for maximum conversion and\n"
 "    engagement."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:276
+#: build/rafflepress/resources/views/backend-translations.php:271
 msgid "WordPress Shortcode Instuctions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:277
+#: build/rafflepress/resources/views/backend-translations.php:272
 msgid "Create a new"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:278
+#: build/rafflepress/resources/views/backend-translations.php:273
 msgid "post"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:279
+#: build/rafflepress/resources/views/backend-translations.php:274
 msgid "page"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:280
+#: build/rafflepress/resources/views/backend-translations.php:275
 msgid "or edit an existing one."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:281
+#: build/rafflepress/resources/views/backend-translations.php:276
 msgid ""
 "Click on the RafflePress button at the\n"
 "    top."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:286
+#: build/rafflepress/resources/views/backend-translations.php:281
 msgid "Select Your Giveaway from the Dropdown."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:287
+#: build/rafflepress/resources/views/backend-translations.php:282
 msgid ""
 "Click the Insert button to insert the\n"
 "    shortcode in the post."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:292, build/rafflepress/resources/views/backend-translations.php:310
+#: build/rafflepress/resources/views/backend-translations.php:287, build/rafflepress/resources/views/backend-translations.php:305
 msgid "Publish your post or page."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:293
+#: build/rafflepress/resources/views/backend-translations.php:288
 msgid ""
 "OR you can simply copy / paste this\n"
 "    shortcode code in your post content:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:298
+#: build/rafflepress/resources/views/backend-translations.php:293
 msgid "WordPress Gutenberg Block Instructions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:299
+#: build/rafflepress/resources/views/backend-translations.php:294
 msgid "Click on the (+) icon on the top left."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:300
+#: build/rafflepress/resources/views/backend-translations.php:295
 msgid ""
 "Search for \"RafflePress\" in block\n"
 "    search."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:305
+#: build/rafflepress/resources/views/backend-translations.php:300
 msgid ""
 "Click the RafflePress icon to embed in\n"
 "    your post or page."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:311
+#: build/rafflepress/resources/views/backend-translations.php:306
 msgid "Giveaway Landing Page URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:312
+#: build/rafflepress/resources/views/backend-translations.php:307
 msgid ""
 "You can copy and share the following link in\n"
 "    your social media or add it in your site menu."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:317
+#: build/rafflepress/resources/views/backend-translations.php:312
 msgid "View Page"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:318
+#: build/rafflepress/resources/views/backend-translations.php:313
 msgid "Click here"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:319
+#: build/rafflepress/resources/views/backend-translations.php:314
 msgid ""
 "to setup a Page Permalink for your Standalone\n"
 "    Landing Page."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:324, build/rafflepress/resources/views/backend-translations.php:436
+#: build/rafflepress/resources/views/backend-translations.php:319, build/rafflepress/resources/views/backend-translations.php:431
 msgid "Email Verification"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:325
+#: build/rafflepress/resources/views/backend-translations.php:320
 msgid "Contestant Must Confirm Their Email"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:326
+#: build/rafflepress/resources/views/backend-translations.php:321
 msgid "When this option is enabled users will receive an email with a link which allows them to confirm their identity. This will also mark the user as confirmed under the Users page."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:327
+#: build/rafflepress/resources/views/backend-translations.php:322
 msgid "From Email"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:328
+#: build/rafflepress/resources/views/backend-translations.php:323
 msgid "From Name"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:329
+#: build/rafflepress/resources/views/backend-translations.php:324
 msgid "Subject"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:330
+#: build/rafflepress/resources/views/backend-translations.php:325
 msgid "Confirmation Email Message"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:331
+#: build/rafflepress/resources/views/backend-translations.php:326
 msgid "Template Tags"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:332, build/rafflepress/resources/views/backend-translations.php:649
+#: build/rafflepress/resources/views/backend-translations.php:327, build/rafflepress/resources/views/backend-translations.php:644
 msgid ""
 "The link the contestant must click to\n"
 "    confirm their email."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:338, build/rafflepress/resources/views/backend-translations.php:478
+#: build/rafflepress/resources/views/backend-translations.php:333, build/rafflepress/resources/views/backend-translations.php:473
 msgid "Giveaway Name"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:339
+#: build/rafflepress/resources/views/backend-translations.php:334
 msgid "Page Permalink"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:340
+#: build/rafflepress/resources/views/backend-translations.php:335
 msgid "Enter a custom url for landing page. Use all lowercase letters dashes for spaces. "
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:341
+#: build/rafflepress/resources/views/backend-translations.php:336
 msgid "Enter a Giveaway name. User will not see the giveaway's name."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:342
+#: build/rafflepress/resources/views/backend-translations.php:337
 msgid "View"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:343
+#: build/rafflepress/resources/views/backend-translations.php:338
 msgid "Display Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:344
+#: build/rafflepress/resources/views/backend-translations.php:339
 msgid "Toggle sections on and off for the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:345
+#: build/rafflepress/resources/views/backend-translations.php:340
 msgid "Hide Total Entries"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:346
+#: build/rafflepress/resources/views/backend-translations.php:341
 msgid "Show Winners"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:347
+#: build/rafflepress/resources/views/backend-translations.php:342
 msgid "Limit Sign Ups Per IP"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:348
+#: build/rafflepress/resources/views/backend-translations.php:343
 msgid "Limit sign ups per IP address to help prevent fraud."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:349
+#: build/rafflepress/resources/views/backend-translations.php:344
 msgid "Limit to 3 sign ups per IP address."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:350
+#: build/rafflepress/resources/views/backend-translations.php:345
 msgid "RafflePress Link"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:351
+#: build/rafflepress/resources/views/backend-translations.php:346
 msgid "Toggle the 'RafflePress' credit link on and off for the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:352
+#: build/rafflepress/resources/views/backend-translations.php:347
 msgid "Show \"Not Using RafflePress Yet?\" Link"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:353
+#: build/rafflepress/resources/views/backend-translations.php:348
 msgid ""
 "Enter Your Affiliate URL and Make Money with\n"
 "    RafflePress"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:358
+#: build/rafflepress/resources/views/backend-translations.php:353
 msgid "Enter your affiliate URL and when a visitor clicks the 'Powered by' credit link your affiliate link will be used."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:359
+#: build/rafflepress/resources/views/backend-translations.php:354
 msgid "Join our affiliate program"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:360
+#: build/rafflepress/resources/views/backend-translations.php:355
 msgid ""
 "and get a 20% commission on all sales generated from your\n"
 "    powered by link."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:365
+#: build/rafflepress/resources/views/backend-translations.php:360
 msgid "Please enter a page permalink to view the landing page."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:366
+#: build/rafflepress/resources/views/backend-translations.php:361
 msgid "Error. Please contact Support if you continue to experience this issue."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:367, build/rafflepress/resources/views/backend-translations.php:438
+#: build/rafflepress/resources/views/backend-translations.php:362, build/rafflepress/resources/views/backend-translations.php:433
 msgid "Success Redirect"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:368
+#: build/rafflepress/resources/views/backend-translations.php:363
 msgid ""
 "Contestants will be redirected to the url after completing all\n"
 "    entires."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:373
+#: build/rafflepress/resources/views/backend-translations.php:368
 msgid ""
 "<strong>Note:</strong> If you have a Refer-a-Friend entry this\n"
 "    setting will be ignored since Refer-a-Friend is never completed."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:378
+#: build/rafflepress/resources/views/backend-translations.php:373
 msgid "Enable Success Redirect"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:379
+#: build/rafflepress/resources/views/backend-translations.php:374
 msgid "Redirect URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:380
+#: build/rafflepress/resources/views/backend-translations.php:375
 msgid "Enter the full url you'd like to redirect the user to when all actions are completed."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:381
+#: build/rafflepress/resources/views/backend-translations.php:376
 msgid "Giveaway Rules"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:382
+#: build/rafflepress/resources/views/backend-translations.php:377
 msgid "Generate Rules"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:383
+#: build/rafflepress/resources/views/backend-translations.php:378
 msgid ""
 "Please enter the giveaway terms and rules in the Rules field\n"
 "    below, or you can use our"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:388
+#: build/rafflepress/resources/views/backend-translations.php:383
 msgid "Rules Generator Template"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:389
+#: build/rafflepress/resources/views/backend-translations.php:384
 msgid "to get a head start."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:390
+#: build/rafflepress/resources/views/backend-translations.php:385
 msgid ""
 "<strong>Note:</strong> Our rules template is a generic starting\n"
 "    point, and it is your responsibility to make sure that your\n"
@@ -1829,687 +1830,687 @@ msgid ""
 "    Giveaways."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:397
+#: build/rafflepress/resources/views/backend-translations.php:392
 msgid "Rules"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:398
+#: build/rafflepress/resources/views/backend-translations.php:393
 msgid "Enter your rules for the giveaway which will be shown at the bottom of the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:399
+#: build/rafflepress/resources/views/backend-translations.php:394
 msgid "Sponsor Name"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:400
+#: build/rafflepress/resources/views/backend-translations.php:395
 msgid "Sponsor Email"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:401
+#: build/rafflepress/resources/views/backend-translations.php:396
 msgid "Sponsor Address"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:402
+#: build/rafflepress/resources/views/backend-translations.php:397
 msgid "Sponsor Country"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:403
+#: build/rafflepress/resources/views/backend-translations.php:398
 msgid "Eligible Locations"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:404
+#: build/rafflepress/resources/views/backend-translations.php:399
 msgid "Eligible Minimum Age"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:405
+#: build/rafflepress/resources/views/backend-translations.php:400
 msgid "RafflePress Rules Generator"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:406
+#: build/rafflepress/resources/views/backend-translations.php:401
 msgid "Rules Generated"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:407, build/rafflepress/resources/views/backend-translations.php:437
+#: build/rafflepress/resources/views/backend-translations.php:402, build/rafflepress/resources/views/backend-translations.php:432
 msgid "Success Tracking"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:408
+#: build/rafflepress/resources/views/backend-translations.php:403
 msgid "On Load Scripts"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:409
+#: build/rafflepress/resources/views/backend-translations.php:404
 msgid "These scripts will be fired when the giveaway loads."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:410
+#: build/rafflepress/resources/views/backend-translations.php:405
 msgid ""
 "This is important if you are using Giveaway Landing pages.\n"
 "    For example you can add your Google Analytics tracking\n"
 "    script here."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:416
+#: build/rafflepress/resources/views/backend-translations.php:411
 msgid "Conversion Scripts"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:417
+#: build/rafflepress/resources/views/backend-translations.php:412
 msgid "These scripts will be fired when someone enters the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:418
+#: build/rafflepress/resources/views/backend-translations.php:413
 msgid ""
 "This is good for retargeting pixels and other script that\n"
 "    need to fire after someone enters the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:423, build/rafflepress/resources/views/backend-translations.php:439
+#: build/rafflepress/resources/views/backend-translations.php:418, build/rafflepress/resources/views/backend-translations.php:434
 msgid "Social Logins"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:424
+#: build/rafflepress/resources/views/backend-translations.php:419
 msgid ""
 "Allows visitors to sign up for your giveaway using their social\n"
 "    media accounts."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:429
+#: build/rafflepress/resources/views/backend-translations.php:424
 msgid "Allow Logging In with Facebook"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:431
+#: build/rafflepress/resources/views/backend-translations.php:426
 msgid "Actions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:432
+#: build/rafflepress/resources/views/backend-translations.php:427
 msgid "Design"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:434
+#: build/rafflepress/resources/views/backend-translations.php:429
 msgid "Changes not saved, are you sure you want to leave?"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:440
+#: build/rafflepress/resources/views/backend-translations.php:435
 msgid "Design Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:441
+#: build/rafflepress/resources/views/backend-translations.php:436
 msgid "Layout"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:442
+#: build/rafflepress/resources/views/backend-translations.php:437
 msgid "Choose a layout for your Giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:443
+#: build/rafflepress/resources/views/backend-translations.php:438
 msgid "Fonts"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:444
+#: build/rafflepress/resources/views/backend-translations.php:439
 msgid "Choose from our beautiful high converting font pairing."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:445
+#: build/rafflepress/resources/views/backend-translations.php:440
 msgid "Button Color"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:446
+#: build/rafflepress/resources/views/backend-translations.php:441
 msgid "Choose a color or enter your own custom color."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:447
+#: build/rafflepress/resources/views/backend-translations.php:442
 msgid "Page Background"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:448
+#: build/rafflepress/resources/views/backend-translations.php:443
 msgid "(Only applicable to stand alone pages.)"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:449
+#: build/rafflepress/resources/views/backend-translations.php:444
 msgid "Page Background Color"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:450
+#: build/rafflepress/resources/views/backend-translations.php:445
 msgid "Choose a background color or enter your own customer color."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:451
+#: build/rafflepress/resources/views/backend-translations.php:446
 msgid "Background Image"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:452
+#: build/rafflepress/resources/views/backend-translations.php:447
 msgid "Upload a custom background image."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:453
+#: build/rafflepress/resources/views/backend-translations.php:448
 msgid "Custom CSS"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:454
+#: build/rafflepress/resources/views/backend-translations.php:449
 msgid ""
 "Click <strong>Save</strong> and then\n"
 "    <strong>Preview</strong> to see custom css\n"
 "    changes."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:460
+#: build/rafflepress/resources/views/backend-translations.php:455
 msgid "Enter your own custom css to tweak the giveaway's design."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:461
+#: build/rafflepress/resources/views/backend-translations.php:456
 msgid "Giveaway Prize Details"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:462
+#: build/rafflepress/resources/views/backend-translations.php:457
 msgid "Add Another Prize"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:463
+#: build/rafflepress/resources/views/backend-translations.php:458
 msgid "Start and End Time"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:464
+#: build/rafflepress/resources/views/backend-translations.php:459
 msgid "Giveaway Starts on..."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:466
+#: build/rafflepress/resources/views/backend-translations.php:461
 msgid "Giveaway Ends on..."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:467
+#: build/rafflepress/resources/views/backend-translations.php:462
 msgid "Timezone"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:468
+#: build/rafflepress/resources/views/backend-translations.php:463
 msgid "Are you sure you want to delete?"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:469
+#: build/rafflepress/resources/views/backend-translations.php:464
 msgid "Yes, delete it!"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:470
+#: build/rafflepress/resources/views/backend-translations.php:465
 msgid "Deleted!"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:471
+#: build/rafflepress/resources/views/backend-translations.php:466
 msgid "Choose Image"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:472
+#: build/rafflepress/resources/views/backend-translations.php:467
 msgid "Add Actions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:473
+#: build/rafflepress/resources/views/backend-translations.php:468
 msgid "Entry Options"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:474
+#: build/rafflepress/resources/views/backend-translations.php:469
 msgid "Get More Subscribers"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:475
+#: build/rafflepress/resources/views/backend-translations.php:470
 msgid "Get More Social Engagement"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:476
+#: build/rafflepress/resources/views/backend-translations.php:471
 msgid "Get More Traffic"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:477
+#: build/rafflepress/resources/views/backend-translations.php:472
 msgid "Refer a Friend Entry has already been added."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:479
+#: build/rafflepress/resources/views/backend-translations.php:474
 msgid "Ex. iPad Giveaway"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:480
+#: build/rafflepress/resources/views/backend-translations.php:475
 msgid "Select a Template"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:481
+#: build/rafflepress/resources/views/backend-translations.php:476
 msgid ""
 "To speed up the process, you can select from one of our pre-made\n"
 "    templates or start with a"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:486
+#: build/rafflepress/resources/views/backend-translations.php:481
 msgid "Selected"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:487
+#: build/rafflepress/resources/views/backend-translations.php:482
 msgid "Use this Template"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:488
+#: build/rafflepress/resources/views/backend-translations.php:483
 msgid "Demo"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:490
+#: build/rafflepress/resources/views/backend-translations.php:485
 msgid "Enter a Giveaway Name to get started."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:491
+#: build/rafflepress/resources/views/backend-translations.php:486
 msgid "Enter a Giveaway Name."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:492
+#: build/rafflepress/resources/views/backend-translations.php:487
 msgid "Enter a Giveaway Name and select a Type to get started."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:493
+#: build/rafflepress/resources/views/backend-translations.php:488
 msgid "Yes, replace current actions!"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:494
+#: build/rafflepress/resources/views/backend-translations.php:489
 msgid "Changing templates on an existing giveaway will DELETE existing actions. Are you sure you want apply the new template?"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:495
+#: build/rafflepress/resources/views/backend-translations.php:490
 msgid "Heads up!"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:496
+#: build/rafflepress/resources/views/backend-translations.php:491
 msgid "This action can only be used once."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:498, build/rafflepress/resources/views/frontend-translations.php:37
+#: build/rafflepress/resources/views/backend-translations.php:493, build/rafflepress/resources/views/frontend-translations.php:37
 msgid "Your Entries"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:499, build/rafflepress/resources/views/frontend-translations.php:36
+#: build/rafflepress/resources/views/backend-translations.php:494, build/rafflepress/resources/views/frontend-translations.php:36
 msgid "Total Entries"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:500
+#: build/rafflepress/resources/views/backend-translations.php:495
 msgid "Days Left"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:501
+#: build/rafflepress/resources/views/backend-translations.php:496
 msgid "Hours Left"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:502, build/rafflepress/resources/views/frontend-translations.php:46
+#: build/rafflepress/resources/views/backend-translations.php:497, build/rafflepress/resources/views/frontend-translations.php:46
 msgid "Remaining"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:503
+#: build/rafflepress/resources/views/backend-translations.php:498
 msgid "Prize"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:504, build/rafflepress/resources/views/frontend-translations.php:47
+#: build/rafflepress/resources/views/backend-translations.php:499, build/rafflepress/resources/views/frontend-translations.php:47
 msgid "Starts In"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:505, build/rafflepress/resources/views/backend-translations.php:519
+#: build/rafflepress/resources/views/backend-translations.php:500, build/rafflepress/resources/views/backend-translations.php:514
 msgid "Add a Title for your Prize."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:506
+#: build/rafflepress/resources/views/backend-translations.php:501
 msgid "Description"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:507
+#: build/rafflepress/resources/views/backend-translations.php:502
 msgid "Add a description for your pize. HTML allowed."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:508
+#: build/rafflepress/resources/views/backend-translations.php:503
 msgid "Image"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:509
+#: build/rafflepress/resources/views/backend-translations.php:504
 msgid "Add an image for your prize. Recommended min wide: 480px"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:510
+#: build/rafflepress/resources/views/backend-translations.php:505
 msgid "Done Editing"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:511, build/rafflepress/resources/views/frontend-translations.php:38
+#: build/rafflepress/resources/views/backend-translations.php:506, build/rafflepress/resources/views/frontend-translations.php:38
 msgid "Log In to Enter this Giveaway:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:512, build/rafflepress/resources/views/frontend-translations.php:49
+#: build/rafflepress/resources/views/backend-translations.php:507, build/rafflepress/resources/views/frontend-translations.php:49
 msgid "Use Your Email"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:513, build/rafflepress/resources/views/frontend-translations.php:42
+#: build/rafflepress/resources/views/backend-translations.php:508, build/rafflepress/resources/views/frontend-translations.php:42
 msgid "Ways to Enter"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:514, build/rafflepress/resources/views/frontend-translations.php:43
+#: build/rafflepress/resources/views/backend-translations.php:509, build/rafflepress/resources/views/frontend-translations.php:43
 msgid "Giveaway Rules & Terms"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:515, build/rafflepress/resources/views/frontend-translations.php:87
+#: build/rafflepress/resources/views/backend-translations.php:510, build/rafflepress/resources/views/frontend-translations.php:87
 msgid "Not Using RafflePress Yet?"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:517, build/rafflepress/resources/views/frontend-translations.php:44
+#: build/rafflepress/resources/views/backend-translations.php:512, build/rafflepress/resources/views/frontend-translations.php:44
 msgid "Days"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:518, build/rafflepress/resources/views/frontend-translations.php:45
+#: build/rafflepress/resources/views/backend-translations.php:513, build/rafflepress/resources/views/frontend-translations.php:45
 msgid "Hours"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:520
+#: build/rafflepress/resources/views/backend-translations.php:515
 msgid "Validate Answer (optional)"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:521
+#: build/rafflepress/resources/views/backend-translations.php:516
 msgid "This will validate the user's input with this answer. Leave blank to allow the user to enter anything."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:523
+#: build/rafflepress/resources/views/backend-translations.php:518
 msgid "Trigger on Sign Up"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:524
+#: build/rafflepress/resources/views/backend-translations.php:519
 msgid "Turning this on will automatically add someone to your email list when they sign up for the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:525
+#: build/rafflepress/resources/views/backend-translations.php:520
 msgid "Add some choices:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:526
+#: build/rafflepress/resources/views/backend-translations.php:521
 msgid "Add Choice"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:527
+#: build/rafflepress/resources/views/backend-translations.php:522
 msgid "Allow Multiple Answers"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:528
+#: build/rafflepress/resources/views/backend-translations.php:523
 msgid "This will allow user to select more than one answer."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:529
+#: build/rafflepress/resources/views/backend-translations.php:524
 msgid "Select Image"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:530
+#: build/rafflepress/resources/views/backend-translations.php:525
 msgid "out of 300 Max Characters"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:531
+#: build/rafflepress/resources/views/backend-translations.php:526
 msgid "out of 500 Max Characters"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:532
+#: build/rafflepress/resources/views/backend-translations.php:527
 msgid "out of 50 Max Characters"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:533
+#: build/rafflepress/resources/views/backend-translations.php:528
 msgid "out of 200 Max Characters"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:534
+#: build/rafflepress/resources/views/backend-translations.php:529
 msgid "out of 100 Max Characters"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:535, build/rafflepress/resources/views/frontend-translations.php:57
+#: build/rafflepress/resources/views/backend-translations.php:530, build/rafflepress/resources/views/frontend-translations.php:57
 msgid "Yes, Please send me emails."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:536
+#: build/rafflepress/resources/views/backend-translations.php:531
 msgid "Header, Text, Image"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:537
+#: build/rafflepress/resources/views/backend-translations.php:532
 msgid "Image, Header, Text"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:538
+#: build/rafflepress/resources/views/backend-translations.php:533
 msgid "No items found."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:539
+#: build/rafflepress/resources/views/backend-translations.php:534
 msgid "Bulk Actions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:540
+#: build/rafflepress/resources/views/backend-translations.php:535
 msgid "Select bulk action"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:541
+#: build/rafflepress/resources/views/backend-translations.php:536
 msgid "Apply"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:542
+#: build/rafflepress/resources/views/backend-translations.php:537
 msgid "items"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:543
+#: build/rafflepress/resources/views/backend-translations.php:538
 msgid "classic giveaway"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:545
+#: build/rafflepress/resources/views/backend-translations.php:540
 msgid ""
 "Classic giveaway template allows you to create any\n"
 "    type of giveaway using our easy to use giveaway\n"
 "    builder."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:551
+#: build/rafflepress/resources/views/backend-translations.php:546
 msgid "Grow Your Email List"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:552
+#: build/rafflepress/resources/views/backend-translations.php:547
 msgid ""
 "Grow your email list with Viral Giveaways.\n"
 "    Automatically syncs with your email marketing\n"
 "    service."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:558
+#: build/rafflepress/resources/views/backend-translations.php:553
 msgid "Refer-a-Friend Viral Giveaway"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:559
+#: build/rafflepress/resources/views/backend-translations.php:554
 msgid ""
 "Create a viral giveaway that uses powerful\n"
 "    word-of-mouth marketing to expand your reach and\n"
 "    grow your brand."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:565
+#: build/rafflepress/resources/views/backend-translations.php:560
 msgid "Pre-launch Campaign"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:566
+#: build/rafflepress/resources/views/backend-translations.php:561
 msgid ""
 "Grow your email list and social media profiles\n"
 "    before your site launches. Simply put, jump start\n"
 "    your business."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:572
+#: build/rafflepress/resources/views/backend-translations.php:567
 msgid "Grow Your Facebook Page"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:573
+#: build/rafflepress/resources/views/backend-translations.php:568
 msgid ""
 "Everything you need to successfully grow your\n"
 "    Facebook followers and engagement using viral\n"
 "    giveways."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:579
+#: build/rafflepress/resources/views/backend-translations.php:574
 msgid "Grow Your Instagram Following"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:580
+#: build/rafflepress/resources/views/backend-translations.php:575
 msgid ""
 "Everything you need to successfully grow your\n"
 "    Instagram following and engagement using viral\n"
 "    giveways."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:586
+#: build/rafflepress/resources/views/backend-translations.php:581
 msgid "Grow Your YouTube Channel"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:587
+#: build/rafflepress/resources/views/backend-translations.php:582
 msgid ""
 "Everything you need to successfully grow your\n"
 "    YouTube channel. Get more subscribers and video\n"
 "    views with viral giveways."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:593
+#: build/rafflepress/resources/views/backend-translations.php:588
 msgid "Grow Your X ( Twitter ) Following"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:594
+#: build/rafflepress/resources/views/backend-translations.php:589
 msgid ""
 "Everything you need to successfully grow your\n"
 "    X ( Twitter ) following and engagement using viral\n"
 "    giveways."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:600
+#: build/rafflepress/resources/views/backend-translations.php:595
 msgid "Pro"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:601
+#: build/rafflepress/resources/views/backend-translations.php:596
 msgid "Poll and Survey Results"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:602
+#: build/rafflepress/resources/views/backend-translations.php:597
 msgid "Back to Giveaways"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:603
+#: build/rafflepress/resources/views/backend-translations.php:598
 msgid "Image Entries"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:604
+#: build/rafflepress/resources/views/backend-translations.php:599
 msgid "Poll Results"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:606
+#: build/rafflepress/resources/views/backend-translations.php:601
 msgid "Polls and Surveys"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:607
+#: build/rafflepress/resources/views/backend-translations.php:602
 msgid "Could not be saved. Your security token has expired. Please refresh the page and try again."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:608
+#: build/rafflepress/resources/views/backend-translations.php:603
 msgid "GDPR"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:609
+#: build/rafflepress/resources/views/backend-translations.php:604
 msgid "GDPR Consent"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:610
+#: build/rafflepress/resources/views/backend-translations.php:605
 msgid "GDPR Consent Text"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:613
+#: build/rafflepress/resources/views/backend-translations.php:608
 msgid "The GDPR consent will add checkbox to the giveaway registration which users must agree to in order to register for the giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:614, build/rafflepress/resources/views/frontend-translations.php:110
+#: build/rafflepress/resources/views/backend-translations.php:609, build/rafflepress/resources/views/frontend-translations.php:110
 msgid "I agree and consent to the Rules and Terms of this Giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:615
+#: build/rafflepress/resources/views/backend-translations.php:610
 msgid "HTML Allowed"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:616
+#: build/rafflepress/resources/views/backend-translations.php:611
 msgid "Type"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:617
+#: build/rafflepress/resources/views/backend-translations.php:612
 msgid "Open Question"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:618
+#: build/rafflepress/resources/views/backend-translations.php:613
 msgid "Multiple Choice"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:619
+#: build/rafflepress/resources/views/backend-translations.php:614
 msgid "Choose between a free form answer or multiple choice answer."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:620
+#: build/rafflepress/resources/views/backend-translations.php:615
 msgid "Example:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:621
+#: build/rafflepress/resources/views/backend-translations.php:616
 msgid "YouTube Channel URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:622
+#: build/rafflepress/resources/views/backend-translations.php:617
 msgid "out of 280 Max Characters"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:623
+#: build/rafflepress/resources/views/backend-translations.php:618
 msgid "This option will display a optin check box confirmation that can help with GDPR compliance."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:624
+#: build/rafflepress/resources/views/backend-translations.php:619
 msgid "YouTube Video URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:625, build/rafflepress/resources/views/frontend-translations.php:68
+#: build/rafflepress/resources/views/backend-translations.php:620, build/rafflepress/resources/views/frontend-translations.php:68
 msgid "Tweet"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:626
+#: build/rafflepress/resources/views/backend-translations.php:621
 msgid "URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:627
+#: build/rafflepress/resources/views/backend-translations.php:622
 msgid "Enter the full URl you want your users to visit."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:628
+#: build/rafflepress/resources/views/backend-translations.php:623
 msgid "Template"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:629
+#: build/rafflepress/resources/views/backend-translations.php:624
 msgid "Setup"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:630
+#: build/rafflepress/resources/views/backend-translations.php:625
 msgid "Publish"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:631
+#: build/rafflepress/resources/views/backend-translations.php:626
 msgid "Help"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:632
+#: build/rafflepress/resources/views/backend-translations.php:627
 msgid "Save"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:633
+#: build/rafflepress/resources/views/backend-translations.php:628
 msgid "Click <strong>Preview</strong> to preview the Giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:634
+#: build/rafflepress/resources/views/backend-translations.php:629
 msgid "The email address from which the email is sent."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:635
+#: build/rafflepress/resources/views/backend-translations.php:630
 msgid "The name from which the email is sent."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:636
+#: build/rafflepress/resources/views/backend-translations.php:631
 msgid "The subject of the email."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:637
+#: build/rafflepress/resources/views/backend-translations.php:632
 msgid "Enter your confirmation message and make sure to include the confirmation-link template tag."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:638
+#: build/rafflepress/resources/views/backend-translations.php:633
 msgid ""
 "We recommend\n"
 "    <a\n"
@@ -2521,356 +2522,356 @@ msgid ""
 "    delivered."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:654
+#: build/rafflepress/resources/views/backend-translations.php:649
 msgid "Show with Mandatory"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:655
+#: build/rafflepress/resources/views/backend-translations.php:650
 msgid "If you have mandatory actions you can show it alongside them (however it's not mandatory that they virally share to enter)."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:656
+#: build/rafflepress/resources/views/backend-translations.php:651
 msgid "Recaptcha"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:657
+#: build/rafflepress/resources/views/backend-translations.php:652
 msgid "Adding a Recaptcha to your giveaway will help prevent spam, fake and fraud signups. <a href='https://rafflepress.com/docs/recaptcha/' target='_blank'>Learn how</a> to get your Recaptcha site keys."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:658
+#: build/rafflepress/resources/views/backend-translations.php:653
 msgid "Enable Invisible Recaptcha"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:659
+#: build/rafflepress/resources/views/backend-translations.php:654
 msgid "Site Key"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:660
+#: build/rafflepress/resources/views/backend-translations.php:655
 msgid "Secret Key"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:661
+#: build/rafflepress/resources/views/backend-translations.php:656
 msgid "Facebook App ID (required)"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:662
+#: build/rafflepress/resources/views/backend-translations.php:657
 msgid "<a href='https://rafflepress.com/docs/facebook-login-setup/' target='_blank'>Create your own app on Facebook</a> and get your Facebook App ID"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:663
+#: build/rafflepress/resources/views/backend-translations.php:658
 msgid "of"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:664, build/rafflepress/resources/views/frontend-translations.php:112
+#: build/rafflepress/resources/views/backend-translations.php:659, build/rafflepress/resources/views/frontend-translations.php:112
 msgid "Way to Enter"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:665
+#: build/rafflepress/resources/views/backend-translations.php:660
 msgid "This is the URL you want to share."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:666
+#: build/rafflepress/resources/views/backend-translations.php:661
 msgid "LinkedIn Profile URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:669
+#: build/rafflepress/resources/views/backend-translations.php:664
 msgid "Learn how to find the embed code."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:671
+#: build/rafflepress/resources/views/backend-translations.php:666
 msgid "Briefly describe which blog post the user should leave a comment on. Make sure to include a link to the blog post."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:672
+#: build/rafflepress/resources/views/backend-translations.php:667
 msgid "Explain what information you need to confirm the action. Ex: Enter the email you used on your comment."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:674
+#: build/rafflepress/resources/views/backend-translations.php:669
 msgid "Briefly describe what the user should write about."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:675
+#: build/rafflepress/resources/views/backend-translations.php:670
 msgid "Explain what information you need to confirm the action. Ex: Enter the URL of the completed blog post."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:677
+#: build/rafflepress/resources/views/backend-translations.php:672
 msgid "Enter the full Feed URL you want your user to subscribe to."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:678
+#: build/rafflepress/resources/views/backend-translations.php:673
 msgid "RSS Feed URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:679
+#: build/rafflepress/resources/views/backend-translations.php:674
 msgid "Entries Report"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:680
+#: build/rafflepress/resources/views/backend-translations.php:675
 msgid "Loading Report"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:681
+#: build/rafflepress/resources/views/backend-translations.php:676
 msgid "Use at your own risk. Facebook does not allow you to incentivize Likes and Shares.  <a href=\"https://rafflepress.com/docs/can-i-require-someone-like-or-share-my-facebook-page/\" target=\"_blank\">Learn More</a>"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:685
+#: build/rafflepress/resources/views/backend-translations.php:680
 msgid "Enter the full Podcast URL you want your user to subscribe to."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:686
+#: build/rafflepress/resources/views/backend-translations.php:681
 msgid "Podcast URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:688
+#: build/rafflepress/resources/views/backend-translations.php:683
 msgid "Twitch Profile URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:689
+#: build/rafflepress/resources/views/backend-translations.php:684
 msgid "Webhooks"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:690
+#: build/rafflepress/resources/views/backend-translations.php:685
 msgid "Request URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:691
+#: build/rafflepress/resources/views/backend-translations.php:686
 msgid "Request Method"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:692
+#: build/rafflepress/resources/views/backend-translations.php:687
 msgid "Request Format"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:693, build/rafflepress/resources/views/backend-translations.php:698
+#: build/rafflepress/resources/views/backend-translations.php:688, build/rafflepress/resources/views/backend-translations.php:693
 msgid "Secret"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:694
+#: build/rafflepress/resources/views/backend-translations.php:689
 msgid "Enter the URL to be used in the webhook request."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:695
+#: build/rafflepress/resources/views/backend-translations.php:690
 msgid "Select the HTTP method used for the webhook request."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:696
+#: build/rafflepress/resources/views/backend-translations.php:691
 msgid "Select the format for the webhook request."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:697
+#: build/rafflepress/resources/views/backend-translations.php:692
 msgid "The secret key is used to generate a hash of the delivered webhook and provided in the request headers."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:699
+#: build/rafflepress/resources/views/backend-translations.php:694
 msgid "Add New Webhooks"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:700
+#: build/rafflepress/resources/views/backend-translations.php:695
 msgid "Delete"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:701
+#: build/rafflepress/resources/views/backend-translations.php:696
 msgid "JSON"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:702
+#: build/rafflepress/resources/views/backend-translations.php:697
 msgid "FORM"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:703
+#: build/rafflepress/resources/views/backend-translations.php:698
 msgid "Request Headers"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:704
+#: build/rafflepress/resources/views/backend-translations.php:699
 msgid "Add New Headers"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:705
+#: build/rafflepress/resources/views/backend-translations.php:700
 msgid "Enter a Parameter key..."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:706
+#: build/rafflepress/resources/views/backend-translations.php:701
 msgid "Enter a Parameter value..."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:707
+#: build/rafflepress/resources/views/backend-translations.php:702
 msgid "Maximum Number of Refer a Friends."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:708
+#: build/rafflepress/resources/views/backend-translations.php:703
 msgid "You can set the maximum number of friends a user can refer. If left blank, then they can refer an unlimited number of friends."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:711
+#: build/rafflepress/resources/views/backend-translations.php:706
 msgid "TikTok Post Embed Code"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:713
+#: build/rafflepress/resources/views/backend-translations.php:708
 msgid "TikTok URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:714
+#: build/rafflepress/resources/views/backend-translations.php:709
 msgid "Free Entry Actions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:715
+#: build/rafflepress/resources/views/backend-translations.php:710
 msgid "Pro Entry Actions"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:716
+#: build/rafflepress/resources/views/backend-translations.php:711
 msgid "Grow Your TikTok Channel"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:717
+#: build/rafflepress/resources/views/backend-translations.php:712
 msgid ""
 "Everything you need to successfully grow your\n"
 "    TikTok following and engagement using viral\n"
 "    giveways."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:723
+#: build/rafflepress/resources/views/backend-translations.php:718
 msgid "Would you like to show different URLs?"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:724
+#: build/rafflepress/resources/views/backend-translations.php:719
 msgid "Number of Posts"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:725
+#: build/rafflepress/resources/views/backend-translations.php:720
 msgid "Enter URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:726
+#: build/rafflepress/resources/views/backend-translations.php:721
 msgid "Add Another URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:727
+#: build/rafflepress/resources/views/backend-translations.php:722
 msgid "You can add multiple urls to ratate in your giveaway."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:728
+#: build/rafflepress/resources/views/backend-translations.php:723
 msgid "Please enter URLs you want to rotate daily."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:729
+#: build/rafflepress/resources/views/backend-translations.php:724
 msgid "Automation"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:730
+#: build/rafflepress/resources/views/backend-translations.php:725
 msgid "Automate giveaways"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:731
+#: build/rafflepress/resources/views/backend-translations.php:726
 msgid "Uncanny Automator is the #1 automation plugin for WordPress"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:735
+#: build/rafflepress/resources/views/backend-translations.php:730
 msgid ""
 "Uncanny Automator integrates with all of your favorite WordPress plugins and apps and lets you build powerful workflow automations in minutes with its easy-to-use, no-code recipe builder.\n"
 "		"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:740
+#: build/rafflepress/resources/views/backend-translations.php:735
 msgid "Install Uncanny Automator automate your giveaway! "
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:744
+#: build/rafflepress/resources/views/backend-translations.php:739
 msgid "Set up a RafflePress trigger that runs whenever:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:748
+#: build/rafflepress/resources/views/backend-translations.php:743
 msgid "Someone registers for a giveaway"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:752
+#: build/rafflepress/resources/views/backend-translations.php:747
 msgid "Someone submits an entry for a giveaway"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:756
+#: build/rafflepress/resources/views/backend-translations.php:751
 msgid "When a RafflePress trigger is detected, run any combination of hundreds of different actions on participants, including:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:760
+#: build/rafflepress/resources/views/backend-translations.php:755
 msgid "Sending them a follow-up email or sending an instant email notification to admins"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:764
+#: build/rafflepress/resources/views/backend-translations.php:759
 msgid "Sending their info to a Google Sheet"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:768
+#: build/rafflepress/resources/views/backend-translations.php:763
 msgid "Generating and emailing them a coupon code"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:772
+#: build/rafflepress/resources/views/backend-translations.php:767
 msgid "Posting to Facebook, Instagram or X ( Twitter )"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:776
+#: build/rafflepress/resources/views/backend-translations.php:771
 msgid "Notifying a sales team in Slack"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:780
+#: build/rafflepress/resources/views/backend-translations.php:775
 msgid "Registering them for a Zoom webinar"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:784
+#: build/rafflepress/resources/views/backend-translations.php:779
 msgid "Creating an account for them on your WordPress site"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:788
+#: build/rafflepress/resources/views/backend-translations.php:783
 msgid "Adding their contact info to your CRM"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:792
+#: build/rafflepress/resources/views/backend-translations.php:787
 msgid "And much, much more!"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:796
+#: build/rafflepress/resources/views/backend-translations.php:791
 msgid "Install Uncanny Automator"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:797
+#: build/rafflepress/resources/views/backend-translations.php:792
 msgid "Deactivate Uncanny Automator"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:798
+#: build/rafflepress/resources/views/backend-translations.php:793
 msgid "Activate Uncanny Automator"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:799
+#: build/rafflepress/resources/views/backend-translations.php:794
 msgid "PRO Version Installed"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:800
+#: build/rafflepress/resources/views/backend-translations.php:795
 msgid "Status:"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:801
+#: build/rafflepress/resources/views/backend-translations.php:796
 msgid "G2 URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:802
+#: build/rafflepress/resources/views/backend-translations.php:797
 msgid "Trustpilot URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:803
+#: build/rafflepress/resources/views/backend-translations.php:798
 msgid "Capterra URL"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:807
+#: build/rafflepress/resources/views/backend-translations.php:802
 msgid "Only Allow REMOTE_ADDR header for checking IP."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:808
+#: build/rafflepress/resources/views/backend-translations.php:803
 msgid "Note: Users can bypass the IP check by modifying other headers besides REMOTE_ADDR. We recommend \"Only Allow Remote Address header for checking IP\" unless you are behind a proxy like CloudFlare. If you are behind a proxy then all IPs may appear the same."
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:809
+#: build/rafflepress/resources/views/backend-translations.php:804
 msgid "Disable RafflePress Notifications"
 msgstr ""
 
-#: build/rafflepress/resources/views/backend-translations.php:811
+#: build/rafflepress/resources/views/backend-translations.php:806
 msgid "WhatsApp Channel URL"
 msgstr ""
 
@@ -3286,14 +3287,14 @@ msgstr ""
 msgid "You must be logged in as an admin to view this page."
 msgstr ""
 
-#: build/rafflepress/resources/views/rafflepress-giveaway.php:82
+#: build/rafflepress/resources/views/rafflepress-giveaway.php:83
 msgid "No Giveaway Found"
 msgstr ""
 
-#: build/rafflepress/resources/views/rafflepress-giveaway.php:237
+#: build/rafflepress/resources/views/rafflepress-giveaway.php:238
 msgid "This giveaway has ended."
 msgstr ""
 
-#: build/rafflepress/resources/views/rafflepress-giveaway.php:820
+#: build/rafflepress/resources/views/rafflepress-giveaway.php:821
 msgid "Preview All Actions"
 msgstr ""

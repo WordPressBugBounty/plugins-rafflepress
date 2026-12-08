@@ -30,6 +30,16 @@ function rafflepress_lite_add_rules() {
 		'index.php?rafflepress_page=rafflepress_render&rafflepress_id=$matches[1]',
 		'top'
 	);
+
+	// Add the custom prefix from the settings on each request, so that a flush keeps its rule.
+	$settings = json_decode( (string) get_option( 'rafflepress_settings' ) );
+	if ( ! empty( $settings->slug ) && is_string( $settings->slug ) && 'rafflepress' !== $settings->slug ) {
+		add_rewrite_rule(
+			'^' . preg_quote( $settings->slug, '#' ) . '/([0-9]+)/?',
+			'index.php?rafflepress_page=rafflepress_render&rafflepress_id=$matches[1]',
+			'top'
+		);
+	}
 }
 
 

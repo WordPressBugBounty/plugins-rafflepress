@@ -164,8 +164,14 @@ if ( ! class_exists( 'RafflePress_Notifications' ) ) {
 
 			foreach ( $notifications as $notification ) {
 
-				// The message and license should never be empty, if they are, ignore.
-				if ( empty( $notification['content'] ) || empty( $notification['type'] ) ) {
+				if ( ! is_array( $notification ) ) {
+					continue;
+				}
+				// Clean the item first, so that each check below reads a value of the correct type.
+				$notification = $this->sanitize( $notification );
+
+				// The message, the license and the id should never be empty, if they are, ignore.
+				if ( ! $this->is_complete( $notification ) ) {
 					continue;
 				}
 
@@ -210,6 +216,74 @@ if ( ! class_exists( 'RafflePress_Notifications' ) ) {
 		}
 
 		/**
+		 * Check that a cleaned notification has content, a license type and an id.
+		 *
+		 * @param array $notification One cleaned notification item.
+		 *
+		 * @return bool
+		 */
+		public function is_complete( $notification ) {
+			return '' !== $notification['content'] && ! empty( $notification['type'] ) && ! empty( $notification['id'] );
+		}
+
+		/**
+		 * Clean one notification. The feed is remote data, so the result has only the known keys.
+		 * The title and the button text are plain text, the content keeps a short list of tags
+		 * and each URL is http or https.
+		 *
+		 * @param array $notification One notification item.
+		 *
+		 * @return array
+		 */
+		public function sanitize( $notification ) {
+			// Remove each tag, and keep a lone < or & as typed. The dashboard escapes this text on output.
+			$plain = function ( $value ) {
+				return trim( preg_replace( '/\s+/', ' ', wp_specialchars_decode( wp_kses( (string) $value, array() ), ENT_QUOTES ) ) );
+			};
+			$text  = function ( $key ) use ( $notification, $plain ) {
+				return isset( $notification[ $key ] ) && is_scalar( $notification[ $key ] ) ? $plain( $notification[ $key ] ) : '';
+			};
+
+			$allowed_tags = array(
+				// The notification editor wraps each line in a div.
+				'div'    => array(),
+				'br'     => array(),
+				'em'     => array(),
+				'strong' => array(),
+				'span'   => array(),
+				'p'      => array(),
+				'a'      => array( 'href' => array() ),
+			);
+			$content      = isset( $notification['content'] ) && is_string( $notification['content'] ) ? wp_kses( $notification['content'], $allowed_tags, array( 'http', 'https' ) ) : '';
+			// Each link opens a new tab that gets no access to the admin tab.
+			$content = preg_replace( '/<a /i', '<a target="_blank" rel="noopener noreferrer" ', $content );
+
+			$btns = array();
+			foreach ( array( 'main', 'alt' ) as $key ) {
+				if ( isset( $notification['btns'][ $key ] ) && is_array( $notification['btns'][ $key ] ) ) {
+					$btn          = $notification['btns'][ $key ];
+					$btns[ $key ] = array(
+						'url'  => isset( $btn['url'] ) && is_string( $btn['url'] ) ? esc_url_raw( $btn['url'], array( 'http', 'https' ) ) : '',
+						'text' => isset( $btn['text'] ) && is_string( $btn['text'] ) ? $plain( $btn['text'] ) : '',
+					);
+				}
+			}
+
+			$id = isset( $notification['id'] ) && is_scalar( $notification['id'] ) ? $notification['id'] : '';
+
+			return array(
+				'id'      => is_numeric( $id ) ? (int) $id : sanitize_key( (string) $id ),
+				'title'   => $text( 'title' ),
+				'content' => $content,
+				'type'    => isset( $notification['type'] ) && is_array( $notification['type'] ) ? array_values( array_filter( array_map( $plain, array_filter( $notification['type'], 'is_string' ) ) ) ) : array(),
+				'start'   => $text( 'start' ),
+				'end'     => $text( 'end' ),
+				'img'     => isset( $notification['img'] ) && is_string( $notification['img'] ) ? esc_url_raw( $notification['img'], array( 'http', 'https' ) ) : '',
+				'btns'    => $btns,
+			);
+		}
+
+		/**
 		 * Verify saved notification data for active notifications.
 		 *
 		 * @param array $notifications Array of notifications items to verify.
@@ -250,10 +324,15 @@ if ( ! class_exists( 'RafflePress_Notifications' ) ) {
 
 			$option = $this->get_option();
 
-			$events = ! empty( $option['events'] ) ? $this->verify_active( $option['events'] ) : array();
-			$feed   = ! empty( $option['feed'] ) ? $this->verify_active( $option['feed'] ) : array();
+			// Clean again at the read, before the date checks, so that each stored item has the correct types.
+			$stored = array_merge(
+				is_array( $option['events'] ) ? $option['events'] : array(),
+				is_array( $option['feed'] ) ? $option['feed'] : array()
+			);
 
-			return array_merge( $events, $feed );
+			$stored = array_filter( array_map( array( $this, 'sanitize' ), array_filter( $stored, 'is_array' ) ), array( $this, 'is_complete' ) );
+
+			return array_values( $this->verify_active( $stored ) );
 		}
 
 		/**

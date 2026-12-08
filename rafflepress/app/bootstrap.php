@@ -224,6 +224,8 @@ function rafflepress_lite_db() {
 	}
 
 	if ( $upgrade_complete ) {
+		// A plugin update does not run the activation hook, so add the rewrite rules of this version here.
+		flush_rewrite_rules( false );
 		update_option( 'rafflepress_version', RAFFLEPRESS_VERSION );
 	}
 }
